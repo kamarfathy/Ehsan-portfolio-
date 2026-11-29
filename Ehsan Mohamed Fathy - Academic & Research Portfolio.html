@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ehsan Mohamed Fathy | Physical Therapy & Biomechanics Research Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter (English) & Cairo (Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#090d16'
+                        },
+                        teal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', '"Cairo"', 'sans-serif'],
+                        arabic: ['"Cairo"', '"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html[dir="ltr"] body {
+            font-family: 'Inter', sans-serif;
+        }
+        html[dir="rtl"] body {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .bg-medical-grid {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 10.5pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-break-inside {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            header.hero-section {
+                background: #1e293b !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                padding: 1.5rem !important;
+            }
+            .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 antialiased selection:bg-teal-700 selection:text-white">
+
+    <!-- Sticky Navigation Bar -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center font-bold text-lg shadow-xs group-hover:bg-navy-800 transition-colors">
+                        EF
+                    </div>
+                    <div>
+                        <p class="font-bold text-navy-900 text-sm leading-tight" data-i18n="nav_name">Ehsan Mohamed Fathy</p>
+                        <p class="text-xs text-teal-700 font-semibold" data-i18n="nav_sub">PT Research Portfolio</p>
+                    </div>
+                </a>
+
+                <!-- Quick Anchor Links -->
+                <div class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+                    <a href="#research" class="hover:text-teal-700 transition-colors" data-i18n="nav_research">Research Projects</a>
+                    <a href="#skills" class="hover:text-teal-700 transition-colors" data-i18n="nav_skills">Skills & Languages</a>
+                    <a href="#certificates" class="hover:text-teal-700 transition-colors" data-i18n="nav_certs">Certificates & Honors</a>
+                </div>
+
+                <!-- Controls: Language Switch & Print PDF -->
+                <div class="flex items-center gap-2.5">
+                    <button id="langToggleBtn" onclick="toggleLanguage()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-navy-900 font-bold text-xs sm:text-sm flex items-center gap-2 transition-all cursor-pointer shadow-2xs">
+                        <i class="fa-solid fa-language text-teal-700 text-base"></i>
+                        <span id="langLabel">عربي</span>
+                    </button>
+
+                    <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-xs transition-all cursor-pointer">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span class="hidden sm:inline" data-i18n="btn_print">Print / Save PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-12">
+
+        <!-- 1. HEADER & ACADEMIC OVERVIEW -->
+        <header class="hero-section relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-teal-800 text-white p-6 sm:p-10 shadow-xl">
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <div class="space-y-4 max-w-3xl">
+                    <!-- Target Application Pill -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-100 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-teal-300 animate-pulse"></span>
+                        <span data-i18n="hero_badge">Research Internship / Assistantship Application — MUST Biomechanics & PT Labs</span>
+                    </div>
+
+                    <!-- Name & Role -->
+                    <div>
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white" data-i18n="hero_name">
+                            Ehsan Mohamed Fathy
+                        </h1>
+                        <p class="mt-2 text-base sm:text-lg text-teal-200 font-semibold" data-i18n="hero_role">
+                            2nd Year Physical Therapy Student | Undergraduate Researcher
+                        </p>
+                    </div>
+
+                    <!-- Concise Summary -->
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed" data-i18n="hero_bio">
+                        Physical Therapy undergraduate student at October 6 University (O6U) with practical foundations in musculoskeletal biomechanics, electromyography (EMG) study design, myofascial manual therapy, and evidence-based clinical research. Applying to contribute to experimental research at the Biomechanics & Physical Therapy Labs at Misr University for Science and Technology (MUST).
+                    </p>
+
+                    <!-- Key Academic Badges (Prominent GPA 3.5 / 4.0) -->
+                    <div class="pt-2 flex flex-wrap gap-3 text-xs sm:text-sm">
+                        <div class="flex items-center gap-2 bg-white/10 backdrop-blur-xs px-4 py-2 rounded-xl border border-white/15 font-medium">
+                            <i class="fa-solid fa-building-columns text-teal-300"></i>
+                            <span data-i18n="hero_uni">October 6 University (O6U)</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-teal-500/25 backdrop-blur-xs px-4 py-2 rounded-xl border border-teal-300/40 font-bold text-white shadow-xs">
+                            <i class="fa-solid fa-star text-amber-300"></i>
+                            <span data-i18n="hero_gpa">GPA: 3.5 / 4.0</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white/10 backdrop-blur-xs px-4 py-2 rounded-xl border border-white/15 font-medium">
+                            <i class="fa-solid fa-location-dot text-teal-300"></i>
+                            <span data-i18n="hero_loc">6th of October City, Giza, Egypt</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side Quick Stats Box -->
+                <div class="lg:w-72 shrink-0 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 space-y-3.5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-teal-500/25 border border-teal-300/30 flex items-center justify-center text-teal-200 text-lg">
+                            <i class="fa-solid fa-microscope"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold" data-i18n="target_label">Target Research Lab</p>
+                            <p class="font-bold text-white text-sm" data-i18n="target_name">MUST Biomechanics & PT</p>
+                        </div>
+                    </div>
+                    <div class="border-t border-white/15 pt-3 space-y-2 text-xs text-slate-200">
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-300" data-i18n="stat_gpa_lbl">Cumulative GPA:</span>
+                            <span class="font-extrabold text-amber-300 text-sm">3.5 / 4.0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-300" data-i18n="stat_papers">Research Projects:</span>
+                            <span class="font-bold text-teal-200" data-i18n="stat_papers_val">5 Core Works</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-300" data-i18n="stat_certs">Certificates & Honors:</span>
+                            <span class="font-bold text-teal-200" id="heroCertCount">11 Verified</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. ACADEMIC & RESEARCH PROJECTS SECTION -->
+        <section id="research" class="space-y-6">
+            <div class="border-b border-slate-200 pb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-700" data-i18n="sec_res_tag">Research Portfolio</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1" data-i18n="sec_res_title">Academic & Research Projects</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Project 1: Shoulder Rehabilitation & Load Tolerance Index -->
+                <article class="print-break-inside bg-white rounded-2xl p-6 border border-slate-200 shadow-xs hover:border-teal-600/50 transition-all flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+                                <i class="fa-solid fa-bone"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-navy-800" data-i18n="res1_badge">Biomechanics & EMG</span>
+                        </div>
+                        <h3 class="text-base font-bold text-navy-900" data-i18n="res1_title">
+                            Shoulder Rehabilitation & Personalized Load Tolerance Index
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="res1_desc">
+                            Authored a 5-chapter research paper proposing a <strong>Personalized Load Tolerance Index</strong> for shoulder rehabilitation, paired with a biomechanical surface EMG study outline evaluating deltoid activation.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                        <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-teal-50 text-teal-800">5-Chapter Paper</span>
+                        <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">Deltoid EMG</span>
+                    </div>
+                </article>
+
+                <!-- Project 2: Myofascial Trigger Points -->
+                <article class="print-break-inside bg-white rounded-2xl p-6 border border-slate-200 shadow-xs hover:border-teal-600/50 transition-all flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+                                <i class="fa-solid fa-hand-holding-medical"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-navy-800" data-i18n="res2_badge">Manual Therapy</span>
+                        </div>
+                        <h3 class="text-base font-bold text-navy-900" data-i18n="res2_title">
+                            Myofascial Trigger Points (Manual Therapy Research)
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="res2_desc">
+                            Co-authored a comprehensive 20-page collaborative academic research paper examining the pathophysiology, clinical assessment, and manual therapy interventions for Myofascial Trigger Points (MTrPs).
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                        <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-teal-50 text-teal-800">20-Page Research</span>
+                        <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">Pathophysiology</span>
+                    </div>
+                </article>
+
+                <!-- Project 3: Non-Specific Low Back Pain -->
+                <article class="print-break-inside bg-white rounded-2xl p-6 border border-slate-200 shadow-xs hover:border-teal-600/50 transition-all flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+                                <i class="fa-solid fa-users-line"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-navy-800" data-i18n="res3_badge">Team Leader</span>
+                        </div>
+                        <h3 class="text-base font-bold text-navy-900" data-i18n="res3_title">
+                            Non-Specific Low Back Pain & First-Contact PT
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="res3_desc">
+                            Led a 20-student team and delivered the clinical presentation on <strong>Non-Specific Low Back Pain (NSLBP)</strong> and First-Contact Physical Therapy triage and management pathways.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                        <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-teal-50 text-teal-800">Team Lead & Presenter</span>
+                        <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">First-Contact PT</span>
+                    </div>
+                </article>
+
+                <!-- Project 4: Posture Guard & Laser Sensor Prototype -->
+                <article class="print-break-inside bg-white rounded-2xl p-6 border border-slate-200 shadow-xs hover:border-teal-600/50 transition-all flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-navy-800" data-i18n="res4_badge">Ergonomics & Tech</span>
+                        </div>
+                        <h3 class="text-base font-bold text-navy-900" data-i18n="res4_title">
+                            Posture Guard App Evaluation & Laser Sensor Prototype
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="res4_desc">
+                            Evaluated the <em>Posture Guard</em> ergonomic application and designed a wearable <strong>Laser Posture-Sensor Prototype</strong> paired with AI 3D pose estimation concepts for spinal alignment feedback.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                        <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-teal-50 text-teal-800">Laser Sensor Prototype</span>
+                        <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">Ergonomics</span>
+                    </div>
+                </article>
+
+                <!-- Project 5: IASTM Modeling Project -->
+                <article class="print-break-inside bg-white rounded-2xl p-6 border border-slate-200 shadow-xs hover:border-teal-600/50 transition-all flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+                                <i class="fa-solid fa-cubes"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-navy-800" data-i18n="res5_badge">Anatomical Modeling</span>
+                        </div>
+                        <h3 class="text-base font-bold text-navy-900" data-i18n="res5_title">
+                            IASTM Soft Tissue Modeling Project
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="res5_desc">
+                            Developed an anatomical physical modeling project demonstrating <strong>Instrument-Assisted Soft Tissue Mobilization (IASTM)</strong> biomechanics, fascial gliding, and tissue tension release.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                        <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-teal-50 text-teal-800">IASTM Technique</span>
+                        <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">Soft Tissue Mechanics</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. TECHNICAL SKILLS & CONCISE LANGUAGES SECTION -->
+        <section id="skills" class="space-y-6">
+            <div class="border-b border-slate-200 pb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-700" data-i18n="sec_skl_tag">Core Competencies</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1" data-i18n="sec_skl_title">Research Skills & Languages</h2>
+            </div>
+
+            <!-- 3 Technical & Research Skill Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Skill 1 -->
+                <div class="print-break-inside bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-navy-800 text-white flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-900 text-base" data-i18n="skl1_title">Literature Search & Databases</h3>
+                    </div>
+                    <ul class="space-y-1.5 text-sm text-slate-600">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-teal-700 text-xs"></i> <span data-i18n="skl1_1">PubMed & Google Scholar</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-teal-700 text-xs"></i> <span data-i18n="skl1_2">Evidence-Based Practice (EBP)</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-teal-700 text-xs"></i> <span data-i18n="skl1_3">Academic Manuscript Structuring</span></li>
+                    </ul>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="print-break-inside bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-wave-square"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-900 text-base" data-i18n="skl2_title">Biomechanics & Assessment</h3>
+                    </div>
+                    <ul class="space-y-1.5 text-sm text-slate-600">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-teal-700 text-xs"></i> <span data-i18n="skl2_1">Goniometry & ROM Measurement</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-teal-700 text-xs"></i> <span data-i18n="skl2_2">Soft Tissue & Myofascial Assessment</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-teal-700 text-xs"></i> <span data-i18n="skl2_3">Surface EMG Study Concepts</span></li>
+                    </ul>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="print-break-inside bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-navy-800 text-white flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-laptop-medical"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-900 text-base" data-i18n="skl3_title">AI & Productivity Tools</h3>
+                    </div>
+                    <ul class="space-y-1.5 text-sm text-slate-600">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-teal-700 text-xs"></i> <span data-i18n="skl3_1">AI Research & Presentation Tools</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-teal-700 text-xs"></i> <span data-i18n="skl3_2">Microsoft 365 (Word, PowerPoint, Excel)</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-teal-700 text-xs"></i> <span data-i18n="skl3_3">Google Workspace</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Concise Languages Bar (Arabic, English, French ONLY — Brief & Clean) -->
+            <div class="print-break-inside bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-900 text-base" data-i18n="lang_sec_title">Languages</h3>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <!-- Arabic -->
+                        <div class="px-4 py-2 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2.5">
+                            <span class="font-bold text-navy-900 text-sm" data-i18n="lang_ar_name">Arabic</span>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-700 text-white" data-i18n="lang_ar_lvl">Native</span>
+                        </div>
+
+                        <!-- English -->
+                        <div class="px-4 py-2 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2.5">
+                            <span class="font-bold text-navy-900 text-sm" data-i18n="lang_en_name">English</span>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-navy-800 text-white" data-i18n="lang_en_lvl">Fluent</span>
+                        </div>
+
+                        <!-- French -->
+                        <div class="px-4 py-2 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2.5">
+                            <span class="font-bold text-navy-900 text-sm" data-i18n="lang_fr_name">French</span>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700" data-i18n="lang_fr_lvl">Beginner</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. INTERACTIVE CERTIFICATES & ACHIEVEMENTS GALLERY (ALL VISIBLE IMMEDIATELY) -->
+        <section id="certificates" class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-700" data-i18n="sec_crt_tag">Verified Credentials</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1" data-i18n="sec_crt_title">Certificates & Achievements Gallery</h2>
+                    <p class="text-sm text-slate-500 mt-1" data-i18n="sec_crt_sub">
+                        Click "Upload Certificate Image" on any card to attach your scan — automatically saved in your browser.
+                    </p>
+                </div>
+
+                <!-- Add New / Reset Buttons -->
+                <div class="flex flex-wrap items-center gap-2 no-print">
+                    <button onclick="openAddModal()" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-xs transition-all cursor-pointer">
+                        <i class="fa-solid fa-plus text-teal-400"></i>
+                        <span data-i18n="btn_add_cert">Add Certificate</span>
+                    </button>
+                    <button onclick="openResetConfirm()" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all cursor-pointer">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span data-i18n="btn_reset">Reset Images</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Optional Category Filters (Default: All Visible) -->
+            <div class="flex flex-wrap items-center gap-2 no-print" id="filterTabs">
+                <button onclick="setFilter('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-700 text-white shadow-xs transition-all cursor-pointer" data-i18n="tab_all">
+                    All (11)
+                </button>
+                <button onclick="setFilter('clinical')" data-filter="clinical" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-teal-600 transition-all cursor-pointer" data-i18n="tab_clinical">
+                    Clinical & Training (4)
+                </button>
+                <button onclick="setFilter('research')" data-filter="research" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-teal-600 transition-all cursor-pointer" data-i18n="tab_research">
+                    Research & Competitions (3)
+                </button>
+                <button onclick="setFilter('leadership')" data-filter="leadership" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-teal-600 transition-all cursor-pointer" data-i18n="tab_leadership">
+                    Leadership & Honors (4)
+                </button>
+            </div>
+
+            <!-- Visible Cards Grid -->
+            <div id="certificatesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- All 11 cards render immediately on load -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 text-slate-300 py-7 mt-14 border-t border-navy-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+            <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-teal-700 text-white font-bold flex items-center justify-center text-xs">EF</span>
+                <span class="font-semibold text-white" data-i18n="footer_name">Ehsan Mohamed Fathy — Physical Therapy Student Researcher</span>
+            </div>
+            <p class="text-slate-400" data-i18n="footer_note">MUST Biomechanics & Physical Therapy Labs Application</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODALS & NOTIFICATIONS                                                -->
+    <!-- ===================================================================== -->
+
+    <!-- Full-Screen Lightbox Preview Modal -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-navy-950/90 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeLightbox(event)">
+        <div class="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-5 py-3.5 bg-navy-900 text-white">
+                <h3 id="lightboxTitle" class="font-bold text-sm sm:text-base truncate pe-4">Certificate Preview</h3>
+                <button onclick="closeLightbox()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="bg-slate-900 flex items-center justify-center max-h-[75vh] overflow-auto p-3">
+                <img id="lightboxImg" src="" alt="Certificate Full View" class="max-w-full max-h-[70vh] object-contain rounded-lg">
+            </div>
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+                <span id="lightboxMeta"></span>
+                <button onclick="closeLightbox()" class="px-4 py-1.5 rounded-lg bg-navy-800 text-white font-semibold hover:bg-teal-700 cursor-pointer" data-i18n="btn_close">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Custom Certificate Modal -->
+    <div id="addCertModal" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeAddModal(event)">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
+            <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
+                <h3 class="font-bold text-base flex items-center gap-2">
+                    <i class="fa-solid fa-certificate text-teal-400"></i>
+                    <span data-i18n="modal_add_title">Add New Certificate</span>
+                </h3>
+                <button onclick="closeAddModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="addCertForm" onsubmit="handleAddCertificate(event)" class="p-6 space-y-4 text-sm">
+                <div>
+                    <label class="block font-semibold text-navy-900 mb-1" data-i18n="lbl_cert_title">Certificate Title *</label>
+                    <input type="text" id="newCertTitle" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-teal-700">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-semibold text-navy-900 mb-1" data-i18n="lbl_cert_cat">Category *</label>
+                        <select id="newCertCategory" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-teal-700 bg-white">
+                            <option value="clinical" data-i18n="opt_clinical">Clinical & Training</option>
+                            <option value="research" data-i18n="opt_research">Research & Competitions</option>
+                            <option value="leadership" data-i18n="opt_leadership">Leadership & Honors</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-navy-900 mb-1" data-i18n="lbl_cert_date">Date / Year *</label>
+                        <input type="text" id="newCertDate" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-teal-700">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-semibold text-navy-900 mb-1" data-i18n="lbl_cert_issuer">Issuing Organization *</label>
+                    <input type="text" id="newCertIssuer" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-teal-700">
+                </div>
+
+                <div>
+                    <label class="block font-semibold text-navy-900 mb-1" data-i18n="lbl_cert_desc">Description</label>
+                    <textarea id="newCertDesc" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-teal-700"></textarea>
+                </div>
+
+                <div>
+                    <label class="block font-semibold text-navy-900 mb-1" data-i18n="lbl_cert_img">Certificate Image (Optional)</label>
+                    <input type="file" id="newCertImage" accept="image/*" class="w-full text-xs text-slate-600 file:me-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-teal-800 hover:file:bg-teal-100 cursor-pointer">
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold hover:bg-slate-50 cursor-pointer" data-i18n="btn_cancel">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold cursor-pointer" data-i18n="btn_save_cert">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Reset Confirmation Modal -->
+    <div id="resetConfirmModal" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeResetConfirm(event)">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4" onclick="event.stopPropagation()">
+            <div class="flex items-center gap-3 text-rose-600">
+                <div class="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center text-lg shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3 class="font-bold text-lg text-navy-900" data-i18n="reset_title">Reset Saved Data?</h3>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="reset_msg">
+                This will remove all uploaded certificate images and custom cards saved in your browser.
+            </p>
+            <div class="flex items-center justify-end gap-3 pt-2">
+                <button onclick="closeResetConfirm()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 cursor-pointer" data-i18n="btn_cancel">Cancel</button>
+                <button onclick="confirmResetData()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm cursor-pointer" data-i18n="btn_confirm_reset">Yes, Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="fixed bottom-5 end-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-navy-900 text-white px-4 py-3 rounded-xl shadow-lg border border-teal-500/40 flex items-center gap-3 text-sm font-medium">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-teal-400"></i>
+            <span id="toastText">Saved</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC                                                      -->
+    <!-- ===================================================================== -->
+    <script>
+        const STORAGE_IMAGES_KEY = 'ehsan_pt_cert_images_v2';
+        const STORAGE_CUSTOM_KEY = 'ehsan_pt_custom_certs_v2';
+        const STORAGE_LANG_KEY   = 'ehsan_pt_portfolio_lang_v2';
+
+        let currentLang = localStorage.getItem(STORAGE_LANG_KEY) || 'en';
+        let currentFilter = 'all';
+
+        // Bilingual Translations
+        const i18n = {
+            en: {
+                nav_name: "Ehsan Mohamed Fathy",
+                nav_sub: "PT Research Portfolio",
+                nav_research: "Research Projects",
+                nav_skills: "Skills & Languages",
+                nav_certs: "Certificates & Honors",
+                btn_print: "Print / Save PDF",
+                hero_badge: "Research Internship / Assistantship Application — MUST Biomechanics & PT Labs",
+                hero_name: "Ehsan Mohamed Fathy",
+                hero_role: "2nd Year Physical Therapy Student | Undergraduate Researcher",
+                hero_bio: "Physical Therapy undergraduate student at October 6 University (O6U) with practical foundations in musculoskeletal biomechanics, electromyography (EMG) study design, myofascial manual therapy, and evidence-based clinical research. Applying to contribute to experimental research at the Biomechanics & Physical Therapy Labs at Misr University for Science and Technology (MUST).",
+                hero_uni: "October 6 University (O6U)",
+                hero_gpa: "GPA: 3.5 / 4.0",
+                hero_loc: "6th of October City, Giza, Egypt",
+                target_label: "Target Research Lab",
+                target_name: "MUST Biomechanics & PT",
+                stat_gpa_lbl: "Cumulative GPA:",
+                stat_papers: "Research Projects:",
+                stat_papers_val: "5 Core Works",
+                stat_certs: "Certificates & Honors:",
+                sec_res_tag: "Research Portfolio",
+                sec_res_title: "Academic & Research Projects",
+                res1_badge: "Biomechanics & EMG",
+                res1_title: "Shoulder Rehabilitation & Personalized Load Tolerance Index",
+                res1_desc: "Authored a 5-chapter research paper proposing a <strong>Personalized Load Tolerance Index</strong> for shoulder rehabilitation, paired with a biomechanical surface EMG study outline evaluating deltoid activation.",
+                res2_badge: "Manual Therapy",
+                res2_title: "Myofascial Trigger Points (Manual Therapy Research)",
+                res2_desc: "Co-authored a comprehensive 20-page collaborative academic research paper examining the pathophysiology, clinical assessment, and manual therapy interventions for Myofascial Trigger Points (MTrPs).",
+                res3_badge: "Team Leader",
+                res3_title: "Non-Specific Low Back Pain & First-Contact PT",
+                res3_desc: "Led a 20-student team and delivered the clinical presentation on <strong>Non-Specific Low Back Pain (NSLBP)</strong> and First-Contact Physical Therapy triage and management pathways.",
+                res4_badge: "Ergonomics & Tech",
+                res4_title: "Posture Guard App Evaluation & Laser Sensor Prototype",
+                res4_desc: "Evaluated the <em>Posture Guard</em> ergonomic application and designed a wearable <strong>Laser Posture-Sensor Prototype</strong> paired with AI 3D pose estimation concepts for spinal alignment feedback.",
+                res5_badge: "Anatomical Modeling",
+                res5_title: "IASTM Soft Tissue Modeling Project",
+                res5_desc: "Developed an anatomical physical modeling project demonstrating <strong>Instrument-Assisted Soft Tissue Mobilization (IASTM)</strong> biomechanics, fascial gliding, and tissue tension release.",
+                sec_skl_tag: "Core Competencies",
+                sec_skl_title: "Research Skills & Languages",
+                skl1_title: "Literature Search & Databases",
+                skl1_1: "PubMed & Google Scholar",
+                skl1_2: "Evidence-Based Practice (EBP)",
+                skl1_3: "Academic Manuscript Structuring",
+                skl2_title: "Biomechanics & Assessment",
+                skl2_1: "Goniometry & ROM Measurement",
+                skl2_2: "Soft Tissue & Myofascial Assessment",
+                skl2_3: "Surface EMG Study Concepts",
+                skl3_title: "AI & Productivity Tools",
+                skl3_1: "AI Research & Presentation Tools",
+                skl3_2: "Microsoft 365 (Word, PowerPoint, Excel)",
+                skl3_3: "Google Workspace",
+                lang_sec_title: "Languages",
+                lang_ar_name: "Arabic",
+                lang_ar_lvl: "Native",
+                lang_en_name: "English",
+                lang_en_lvl: "Fluent",
+                lang_fr_name: "French",
+                lang_fr_lvl: "Beginner",
+                sec_crt_tag: "Verified Credentials",
+                sec_crt_title: "Certificates & Achievements Gallery",
+                sec_crt_sub: "Click \"Upload Certificate Image\" on any card to attach your scan — automatically saved in your browser.",
+                btn_add_cert: "Add Certificate",
+                btn_reset: "Reset Images",
+                btn_upload_img: "Upload Certificate Image",
+                btn_replace_img: "Replace Image",
+                btn_remove_img: "Remove",
+                btn_view_full: "View Fullscreen",
+                no_img_placeholder: "Attach certificate image here",
+                footer_name: "Ehsan Mohamed Fathy — Physical Therapy Student Researcher",
+                footer_note: "MUST Biomechanics & Physical Therapy Labs Application",
+                modal_add_title: "Add New Certificate",
+                lbl_cert_title: "Certificate Title *",
+                lbl_cert_cat: "Category *",
+                lbl_cert_date: "Date / Year *",
+                lbl_cert_issuer: "Issuing Organization *",
+                lbl_cert_desc: "Description",
+                lbl_cert_img: "Certificate Image (Optional)",
+                opt_clinical: "Clinical & Training",
+                opt_research: "Research & Competitions",
+                opt_leadership: "Leadership & Honors",
+                btn_cancel: "Cancel",
+                btn_save_cert: "Save",
+                btn_close: "Close",
+                reset_title: "Reset Saved Data?",
+                reset_msg: "This will remove all uploaded certificate images and custom cards saved in your browser.",
+                btn_confirm_reset: "Yes, Reset",
+                toast_img_saved: "Certificate image saved!",
+                toast_img_removed: "Image removed.",
+                toast_cert_added: "New certificate added!",
+                toast_reset_done: "All saved images cleared.",
+                toast_storage_full: "Image too large. Try a smaller file."
+            },
+            ar: {
+                nav_name: "إحسان محمد فتحي",
+                nav_sub: "البورتفوليو البحثي والأكاديمي",
+                nav_research: "المشاريع البحثية",
+                nav_skills: "المهارات واللغات",
+                nav_certs: "الشهادات والإنجازات",
+                btn_print: "طباعة / حفظ PDF",
+                hero_badge: "طلب تدريب بحثي / مساعد باحث — معامل الميكانيكا الحيوية والعلاج الطبيعي بجامعة مصر للعلوم والتكنولوجيا (MUST)",
+                hero_name: "إحسان محمد فتحي",
+                hero_role: "طالبة بكلية العلاج الطبيعي - الفرقة الثانية | باحثة جامعية",
+                hero_bio: "طالبة بكلية العلاج الطبيعي بجامعة 6 أكتوبر (O6U) ذات أسس عملية في الميكانيكا الحيوية للجهاز العضلي الهيكلي، وتصميم دراسات رسم العضلات الكهربائي (EMG)، والعلاج اليدوي، والبحث العلمي المبني على الدليل. أتقدم للمساهمة في الأبحاث التطبيقية بمعامل الميكانيكا الحيوية والعلاج الطبيعي بجامعة مصر للعلوم والتكنولوجيا (MUST).",
+                hero_uni: "جامعة 6 أكتوبر (O6U)",
+                hero_gpa: "المعدل التراكمي: 3.5 / 4.0",
+                hero_loc: "مدينة 6 أكتوبر، الجيزة، مصر",
+                target_label: "المعمل المستهدف",
+                target_name: "معامل جامعة MUST",
+                stat_gpa_lbl: "المعدل التراكمي (GPA):",
+                stat_papers: "المشاريع البحثية:",
+                stat_papers_val: "5 مشاريع رئيسية",
+                stat_certs: "الشهادات والإنجازات:",
+                sec_res_tag: "السجل البحثي",
+                sec_res_title: "المشاريع الأكاديمية والبحثية",
+                res1_badge: "الميكانيكا الحيوية و EMG",
+                res1_title: "تأهيل مفصل الكتف ومؤشر تحمل الحمل الشخصي",
+                res1_desc: "تأليف ورقة بحثية من 5 فصول تقترح <strong>مؤشر تحمل الحمل الشخصي (Personalized Load Tolerance Index)</strong> لتأهيل الكتف، مع تصميم مخطط دراسة ميكانيكية حيوية باستخدام رسم العضلات السطحي (EMG) للعضلة الدالية.",
+                res2_badge: "العلاج اليدوي",
+                res2_title: "نقاط الألم الليفي العضلي (بحث في العلاج اليدوي)",
+                res2_desc: "المشاركة في تأليف ورقة بحثية أكاديمية متكاملة من 20 صفحة تتناول الفسيولوجيا المرضية والتقييم الإكلينيكي وتقنيات العلاج اليدوي لنقاط الألم الليفي العضلي (MTrPs).",
+                res3_badge: "قيادة فريق بحثي",
+                res3_title: "آلام أسفل الظهر غير المحددة والعلاج الطبيعي كخط اتصال أول",
+                res3_desc: "قيادة فريق مكون من 20 طالبًا وتقديم العرض الإكلينيكي حول <strong>آلام أسفل الظهر غير المحددة (NSLBP)</strong> ومسارات التقييم والعلاج الطبيعي كجهة اتصال أولى.",
+                res4_badge: "بيئة العمل والتكنولوجيا",
+                res4_title: "تقييم تطبيق Posture Guard ونموذج مستشعر القوام الليزري",
+                res4_desc: "إجراء تقييم تقني لتطبيق <em>Posture Guard</em> وتصميم نموذج أولي قابل للارتداء <strong>لمستشعر قوام ليزري (Laser Posture-Sensor)</strong> مدعوم بمفاهيم تقدير القوام بالذكاء الاصطناعي.",
+                res5_badge: "النمذجة التشريحية",
+                res5_title: "مشروع نمذجة تقنية تحرير الأنسجة الرخوة بالأدوات (IASTM)",
+                res5_desc: "تصميم نموذج تشريحي عملي يوضح الميكانيكا الحيوية لتقنية <strong>IASTM</strong> وانزلاق اللفافة العضلية وتحرير شد الأنسجة الرخوة.",
+                sec_skl_tag: "الكفاءات الأساسية",
+                sec_skl_title: "المهارات البحثية والتقنية واللغات",
+                skl1_title: "البحث العلمي وقواعد البيانات",
+                skl1_1: "PubMed و Google Scholar",
+                skl1_2: "الممارسة المبنية على الدليل (EBP)",
+                skl1_3: "صياغة وهيكلة الأوراق البحثية",
+                skl2_title: "الميكانيكا الحيوية والتقييم",
+                skl2_1: "قياس المدى الحركي (Goniometry)",
+                skl2_2: "تقييم الأنسجة الرخوة ونقاط الألم",
+                skl2_3: "مفاهيم دراسات رسم العضلات (EMG)",
+                skl3_title: "الذكاء الاصطناعي وأدوات الإنتاجية",
+                skl3_1: "أدوات الذكاء الاصطناعي للبحث والعروض",
+                skl3_2: "Microsoft 365 (Word, PowerPoint, Excel)",
+                skl3_3: "Google Workspace",
+                lang_sec_title: "اللغات",
+                lang_ar_name: "العربية",
+                lang_ar_lvl: "اللغة الأم",
+                lang_en_name: "الإنجليزية",
+                lang_en_lvl: "طلاقة تامة",
+                lang_fr_name: "الفرنسية",
+                lang_fr_lvl: "مبتدئ",
+                sec_crt_tag: "الشهادات الموثقة",
+                sec_crt_title: "معرض الشهادات والإنجازات",
+                sec_crt_sub: "اضغطي على \"رفع صورة الشهادة\" في أي بطاقة لإرفاق صورتها — ويتم حفظها تلقائيًا في متصفحكِ.",
+                btn_add_cert: "إضافة شهادة",
+                btn_reset: "مسح الصور المحفوظة",
+                btn_upload_img: "رفع صورة الشهادة",
+                btn_replace_img: "تغيير الصورة",
+                btn_remove_img: "حذف",
+                btn_view_full: "عرض بالحجم الكامل",
+                no_img_placeholder: "أرفقي صورة الشهادة هنا",
+                footer_name: "إحسان محمد فتحي — طالبة وباحثة في العلاج الطبيعي",
+                footer_note: "ملف التقديم لمعامل الميكانيكا الحيوية والعلاج الطبيعي بجامعة MUST",
+                modal_add_title: "إضافة شهادة جديدة",
+                lbl_cert_title: "عنوان الشهادة *",
+                lbl_cert_cat: "التصنيف *",
+                lbl_cert_date: "التاريخ / السنة *",
+                lbl_cert_issuer: "الجهة المانحة *",
+                lbl_cert_desc: "الوصف",
+                lbl_cert_img: "صورة الشهادة (اختياري)",
+                opt_clinical: "التدريب الإكلينيكي والدورات",
+                opt_research: "البحث العلمي والمسابقات",
+                opt_leadership: "القيادة والتكريمات",
+                btn_cancel: "إلغاء",
+                btn_save_cert: "حفظ",
+                btn_close: "إغلاق",
+                reset_title: "إعادة ضبط البيانات المحفوظة؟",
+                reset_msg: "سيؤدي هذا إلى مسح جميع صور الشهادات المرفوعة والبطاقات المضافة يدويًا من المتصفح.",
+                btn_confirm_reset: "نعم، مسح الكل",
+                toast_img_saved: "تم حفظ صورة الشهادة بنجاح!",
+                toast_img_removed: "تم حذف الصورة.",
+                toast_cert_added: "تمت إضافة الشهادة بنجاح!",
+                toast_reset_done: "تم مسح جميع الصور المحفوظة.",
+                toast_storage_full: "حجم الصورة كبير جدًا، جربي صورة أصغر."
+            }
+        };
+
+        // All 11 Required Certificates
+        const defaultCertificates = [
+            // Clinical & Training (4)
+            {
+                id: 'cert_cupping_2025',
+                category: 'clinical',
+                date: 'Oct 1, 2025',
+                title_en: 'Cupping Therapy Training Course (Hijama)',
+                title_ar: 'دورة العلاج بالحجامة (Cupping Therapy)',
+                issuer_en: 'Dr. Amr Bahery & Dr. Mahmoud Salem',
+                issuer_ar: 'د. عمرو بحيري ود. محمود سالم',
+                desc_en: 'Theoretical and practical aspects of Hijama: fundamentals, safe application techniques, medical indications, precautions, and ethics.',
+                desc_ar: 'الجوانب النظرية والعملية للعلاج بالحجامة: الأساسيات، تقنيات التطبيق الآمن، دواعي الاستعمال الطبية، والاحتياطات.'
+            },
+            {
+                id: 'cert_auc_bootcamp_2024',
+                category: 'clinical',
+                date: 'August 2024',
+                title_en: 'Summer@AUC Bootcamps: Envision Your Future',
+                title_ar: 'معسكر الجامعة الأمريكية الصيفي (Summer@AUC): استشراف المستقبل',
+                issuer_en: 'The American University in Cairo (AUC)',
+                issuer_ar: 'الجامعة الأمريكية بالقاهرة (AUC)',
+                desc_en: 'Completed the intensive "Envision Your Future: A Career Exploration Journey" summer bootcamp at AUC.',
+                desc_ar: 'اجتياز برنامج استكشاف المسارات المهنية والأكاديمية الصيفي بالجامعة الأمريكية بالقاهرة.'
+            },
+            {
+                id: 'cert_open_english_auc',
+                category: 'clinical',
+                date: '2025 – 2026',
+                title_en: 'Open English Courses (ARC 301, 302, 401, 402)',
+                title_ar: 'دورات اللغة الإنجليزية الأكاديمية (ARC 301, 302, 401, 402)',
+                issuer_en: 'Open Learn AUC — The American University in Cairo',
+                issuer_ar: 'Open Learn AUC — الجامعة الأمريكية بالقاهرة',
+                desc_en: 'Academic English proficiency certification across upper-intermediate and advanced levels (ARC 301 through 402).',
+                desc_ar: 'شهادات إتقان اللغة الإنجليزية الأكاديمية للمستويات المتقدمة من ARC 301 حتى 402.'
+            },
+            {
+                id: 'cert_design_mastery_2024',
+                category: 'clinical',
+                date: 'November 2024',
+                title_en: 'Design Mastery Summit — Certificate of Attendance',
+                title_ar: 'قمة إتقان التصميم (Design Mastery Summit) — شهادة حضور',
+                issuer_en: 'Design Mastery Summit',
+                issuer_ar: 'Design Mastery Summit',
+                desc_en: 'Certificate of attendance for participating in visual communication and structured presentation design sessions.',
+                desc_ar: 'شهادة حضور والمشاركة في جلسات التواصل البصري وتصميم العروض الاحترافية.'
+            },
+
+            // Research & Competitions (3)
+            {
+                id: 'cert_military_res_2026',
+                category: 'research',
+                date: 'Jan 24 – Feb 5, 2026',
+                title_en: '1st Place in Military Research — National Education Course No. 6',
+                title_ar: 'المركز الأول في البحث العسكري — دورة التربية الوطنية رقم (6)',
+                issuer_en: 'October 6 University (O6U)',
+                issuer_ar: 'جامعة 6 أكتوبر (O6U)',
+                desc_en: 'Awarded 1st Place for research excellence in National Education Course No. 6.',
+                desc_ar: 'الحصول على المركز الأول في البحث العسكري لدورة التربية الوطنية رقم (6) بجامعة 6 أكتوبر.'
+            },
+            {
+                id: 'cert_basic_science_day',
+                category: 'research',
+                date: '2025 / 2026',
+                title_en: 'Scientific Day of Basic Science Department',
+                title_ar: 'اليوم العلمي لقسم العلوم الأساسية — شهادة تقدير',
+                issuer_en: 'Faculty of Physical Therapy (Prof. Dr. Fatten Hassan Abd El-Azeem & Prof. Dr. Haitham El-Hafez)',
+                issuer_ar: 'كلية العلاج الطبيعي (أ.د. فاتن حسن عبد العظيم وأ.د. هيثم الحافظ)',
+                desc_en: 'Certificate of Appreciation for active scientific participation in the Basic Science Department Scientific Day.',
+                desc_ar: 'شهادة تقدير للمشاركة العلمية الفعالة في اليوم العلمي لقسم العلوم الأساسية بكلية العلاج الطبيعي.'
+            },
+            {
+                id: 'cert_national_res_pure',
+                category: 'research',
+                date: 'National Finals',
+                title_en: 'National Research Competition Finalist — Anti-Pollution Campaign',
+                title_ar: 'التصفية النهائية على مستوى الجمهورية — حملة مكافحة التلوث',
+                issuer_en: 'Egyptian Group for Water Treatment (Pure)',
+                issuer_ar: 'المجموعة المصرية لمعالجة وتنقية المياه (Pure)',
+                desc_en: 'Reached the National Final Qualifiers across Egypt for research and awareness efforts in water treatment and anti-pollution.',
+                desc_ar: 'الوصول إلى التصفية النهائية على مستوى الجمهورية في أبحاث وحملة مكافحة التلوث ومعالجة المياه.'
+            },
+
+            // Leadership & Honors (4)
+            {
+                id: 'cert_seminar_mgmt_2026',
+                category: 'leadership',
+                date: '2026 / 2027',
+                title_en: '5th Place in Seminar Management Competition',
+                title_ar: 'المركز الخامس في مسابقة إدارة الندوات',
+                issuer_en: 'Faculty of Physical Therapy, October 6 University (O6U)',
+                issuer_ar: 'كلية العلاج الطبيعي — جامعة 6 أكتوبر',
+                desc_en: 'Achieved 5th Place at the university level in the Seminar Management competition for Academic Year 2026/2027.',
+                desc_ar: 'الحصول على المركز الخامس في مسابقة إدارة الندوات للعام الجامعي 2026/2027.'
+            },
+            {
+                id: 'cert_kectil_2026',
+                category: 'leadership',
+                date: '2026 Cohort',
+                title_en: 'KECTIL Leadership Program Fellow',
+                title_ar: 'زمالة برنامج KECTIL للقيادة — دفعة 2026',
+                issuer_en: 'KECTIL Youth Leadership Program',
+                issuer_ar: 'برنامج KECTIL الدولي للقيادة',
+                desc_en: 'Selected 2026 Cohort Fellow participating in international youth leadership and innovation development.',
+                desc_ar: 'زميلة مختارة في دفعة 2026 للبرنامج الدولي للقيادة والابتكار.'
+            },
+            {
+                id: 'cert_ideal_student',
+                category: 'leadership',
+                date: 'March 2024',
+                title_en: 'Ideal Student Award (شهادة الطالبة المثالية)',
+                title_ar: 'شهادة الطالبة المثالية',
+                issuer_en: 'Shobrawish Secondary School — Social Education Directorate',
+                issuer_ar: 'مدرسة شبراويش الثانوية — التربية الاجتماعية',
+                desc_en: 'Honored for academic and extracurricular excellence and winning the Ideal Student Award.',
+                desc_ar: 'التكريم للتفوق الدراسي والأنشطة الطلابية والحصول على لقب الطالبة المثالية.'
+            },
+            {
+                id: 'cert_live_school_radio',
+                category: 'leadership',
+                date: '2023 / 2024',
+                title_en: 'Live School Radio Competition',
+                title_ar: 'مسابقة الإذاعة المدرسية الحية',
+                issuer_en: 'Educational Media Directorate, Aga Educational Administration',
+                issuer_ar: 'توجيه الإعلام التربوي — إدارة أجا التعليمية',
+                desc_en: 'Certificate of Appreciation for active participation and public speaking in the Live School Radio competition.',
+                desc_ar: 'شهادة تقدير للمشاركة الفعالة والتعاون في تنفيذ مسابقة الإذاعة المدرسية الحية.'
+            }
+        ];
+
+        function getSavedImages() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_IMAGES_KEY)) || {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveImageToStorage(certId, dataUrl) {
+            try {
+                const images = getSavedImages();
+                images[certId] = dataUrl;
+                localStorage.setItem(STORAGE_IMAGES_KEY, JSON.stringify(images));
+                return true;
+            } catch (e) {
+                showToast(i18n[currentLang].toast_storage_full, true);
+                return false;
+            }
+        }
+
+        function removeImageFromStorage(certId) {
+            const images = getSavedImages();
+            delete images[certId];
+            localStorage.setItem(STORAGE_IMAGES_KEY, JSON.stringify(images));
+            renderCertificates();
+            showToast(i18n[currentLang].toast_img_removed);
+        }
+
+        function getCustomCertificates() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_CUSTOM_KEY)) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCustomCertificates(list) {
+            try {
+                localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(list));
+            } catch (e) {
+                showToast(i18n[currentLang].toast_storage_full, true);
+            }
+        }
+
+        function getAllCertificates() {
+            return [...defaultCertificates, ...getCustomCertificates()];
+        }
+
+        function updateFilterCounts() {
+            const all = getAllCertificates();
+            const clinicalCount = all.filter(c => c.category === 'clinical').length;
+            const researchCount = all.filter(c => c.category === 'research').length;
+            const leadershipCount = all.filter(c => c.category === 'leadership').length;
+
+            const labels = currentLang === 'en'
+                ? {
+                    all: `All (${all.length})`,
+                    clinical: `Clinical & Training (${clinicalCount})`,
+                    research: `Research & Competitions (${researchCount})`,
+                    leadership: `Leadership & Honors (${leadershipCount})`
+                }
+                : {
+                    all: `الكل (${all.length})`,
+                    clinical: `التدريب والدورات (${clinicalCount})`,
+                    research: `البحث والمسابقات (${researchCount})`,
+                    leadership: `القيادة والتكريمات (${leadershipCount})`
+                };
+
+            document.querySelector('[data-filter="all"]').textContent = labels.all;
+            document.querySelector('[data-filter="clinical"]').textContent = labels.clinical;
+            document.querySelector('[data-filter="research"]').textContent = labels.research;
+            document.querySelector('[data-filter="leadership"]').textContent = labels.leadership;
+
+            const heroCount = document.getElementById('heroCertCount');
+            if (heroCount) {
+                heroCount.textContent = currentLang === 'en' ? `${all.length} Verified` : `${all.length} شهادات موثقة`;
+            }
+        }
+
+        function applyLanguage() {
+            const htmlEl = document.documentElement;
+            htmlEl.setAttribute('lang', currentLang);
+            htmlEl.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+
+            document.getElementById('langLabel').textContent = currentLang === 'en' ? 'عربي' : 'English';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang][key]) {
+                    el.innerHTML = i18n[currentLang][key];
+                }
+            });
+
+            updateFilterCounts();
+            renderCertificates();
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            localStorage.setItem(STORAGE_LANG_KEY, currentLang);
+            applyLanguage();
+        }
+
+        function setFilter(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-700 text-white shadow-xs transition-all cursor-pointer';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-teal-600 transition-all cursor-pointer';
+                }
+            });
+            renderCertificates();
+        }
+
+        function getCategoryBadgeInfo(category) {
+            if (category === 'research') {
+                return {
+                    label: currentLang === 'en' ? 'Research & Competitions' : 'البحث العلمي والمسابقات',
+                    classes: 'bg-teal-50 text-teal-800 border-teal-200'
+                };
+            } else if (category === 'clinical') {
+                return {
+                    label: currentLang === 'en' ? 'Clinical & Training' : 'التدريب الإكلينيكي والدورات',
+                    classes: 'bg-sky-50 text-sky-800 border-sky-200'
+                };
+            } else {
+                return {
+                    label: currentLang === 'en' ? 'Leadership & Honors' : 'القيادة والتكريمات',
+                    classes: 'bg-amber-50 text-amber-800 border-amber-200'
+                };
+            }
+        }
+
+        function renderCertificates() {
+            const grid = document.getElementById('certificatesGrid');
+            const savedImages = getSavedImages();
+            const allCerts = getAllCertificates();
+
+            updateFilterCounts();
+
+            const filtered = currentFilter === 'all'
+                ? allCerts
+                : allCerts.filter(c => c.category === currentFilter);
+
+            grid.innerHTML = '';
+
+            filtered.forEach(cert => {
+                const title = currentLang === 'ar' && cert.title_ar ? cert.title_ar : cert.title_en;
+                const issuer = currentLang === 'ar' && cert.issuer_ar ? cert.issuer_ar : cert.issuer_en;
+                const desc = currentLang === 'ar' && cert.desc_ar ? cert.desc_ar : cert.desc_en;
+                const catInfo = getCategoryBadgeInfo(cert.category);
+                const imgData = savedImages[cert.id] || null;
+
+                const card = document.createElement('div');
+                card.className = 'print-break-inside bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between overflow-hidden';
+
+                const imageSectionHtml = imgData
+                    ? `
+                        <div class="relative group h-44 bg-slate-900 overflow-hidden cursor-pointer border-b border-slate-200" onclick="openLightbox('${cert.id}')">
+                            <img src="${imgData}" alt="${title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-navy-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="px-3.5 py-1.5 rounded-xl bg-white text-navy-900 font-bold text-xs flex items-center gap-2 shadow">
+                                    <i class="fa-solid fa-expand text-teal-700"></i>
+                                    ${i18n[currentLang].btn_view_full}
+                                </span>
+                            </div>
+                        </div>
+                    `
+                    : `
+                        <div class="h-24 bg-medical-grid bg-slate-50 border-b border-slate-100 flex items-center justify-center gap-2.5 px-4 text-center">
+                            <i class="fa-solid fa-certificate text-teal-700/70 text-lg"></i>
+                            <span class="text-xs font-medium text-slate-400">${i18n[currentLang].no_img_placeholder}</span>
+                        </div>
+                    `;
+
+                const deleteCustomBtn = cert.isCustom
+                    ? `<button onclick="deleteCustomCert('${cert.id}')" class="text-slate-400 hover:text-rose-600 transition-colors p-1 cursor-pointer no-print" title="Delete">
+                           <i class="fa-solid fa-trash-can text-xs"></i>
+                       </button>`
+                    : '';
+
+                const removeImgBtn = imgData
+                    ? `<button onclick="removeImageFromStorage('${cert.id}')" class="px-2.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0" title="${i18n[currentLang].btn_remove_img}">
+                           <i class="fa-solid fa-trash"></i>
+                       </button>`
+                    : '';
+
+                card.innerHTML = `
+                    <div>
+                        ${imageSectionHtml}
+                        <div class="p-5 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${catInfo.classes}">
+                                    ${catInfo.label}
+                                </span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-xs font-semibold text-slate-400">${cert.date}</span>
+                                    ${deleteCustomBtn}
+                                </div>
+                            </div>
+                            <h3 class="font-bold text-navy-900 text-base leading-snug">${title}</h3>
+                            <p class="text-xs font-semibold text-teal-700 flex items-start gap-1.5">
+                                <i class="fa-solid fa-building-columns text-[11px] mt-0.5 shrink-0"></i>
+                                <span>${issuer}</span>
+                            </p>
+                            <p class="text-xs text-slate-600 leading-relaxed pt-1">${desc}</p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center gap-2 no-print">
+                        <label class="flex-1 py-2 px-3 rounded-xl border border-dashed border-teal-600/60 bg-white hover:bg-teal-50 text-teal-800 font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>${imgData ? i18n[currentLang].btn_replace_img : i18n[currentLang].btn_upload_img}</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleCardImageUpload(event, '${cert.id}')">
+                        </label>
+                        ${removeImgBtn}
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        function processImageFile(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 1100;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > MAX_WIDTH) {
+                        height = Math.round((height * MAX_WIDTH) / width);
+                        width = MAX_WIDTH;
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                    callback(compressedDataUrl);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleCardImageUpload(event, certId) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            processImageFile(file, (dataUrl) => {
+                if (saveImageToStorage(certId, dataUrl)) {
+                    renderCertificates();
+                    showToast(i18n[currentLang].toast_img_saved);
+                }
+            });
+        }
+
+        function openLightbox(certId) {
+            const savedImages = getSavedImages();
+            const imgData = savedImages[certId];
+            if (!imgData) return;
+
+            const cert = getAllCertificates().find(c => c.id === certId);
+            const title = cert ? (currentLang === 'ar' && cert.title_ar ? cert.title_ar : cert.title_en) : 'Certificate';
+            const meta = cert ? `${currentLang === 'ar' && cert.issuer_ar ? cert.issuer_ar : cert.issuer_en} • ${cert.date}` : '';
+
+            document.getElementById('lightboxTitle').textContent = title;
+            document.getElementById('lightboxMeta').textContent = meta;
+            document.getElementById('lightboxImg').src = imgData;
+            document.getElementById('lightboxModal').classList.remove('hidden');
+        }
+
+        function closeLightbox(event) {
+            if (!event || event.target.id === 'lightboxModal') {
+                document.getElementById('lightboxModal').classList.add('hidden');
+            }
+        }
+
+        function openAddModal() {
+            document.getElementById('addCertForm').reset();
+            document.getElementById('addCertModal').classList.remove('hidden');
+        }
+
+        function closeAddModal(event) {
+            if (!event || event.target.id === 'addCertModal') {
+                document.getElementById('addCertModal').classList.add('hidden');
+            }
+        }
+
+        function handleAddCertificate(event) {
+            event.preventDefault();
+            const title = document.getElementById('newCertTitle').value.trim();
+            const category = document.getElementById('newCertCategory').value;
+            const date = document.getElementById('newCertDate').value.trim();
+            const issuer = document.getElementById('newCertIssuer').value.trim();
+            const desc = document.getElementById('newCertDesc').value.trim() || '';
+            const imageInput = document.getElementById('newCertImage');
+
+            const newId = 'custom_cert_' + Date.now();
+            const newCertObj = {
+                id: newId,
+                category: category,
+                date: date,
+                title_en: title,
+                title_ar: title,
+                issuer_en: issuer,
+                issuer_ar: issuer,
+                desc_en: desc,
+                desc_ar: desc,
+                isCustom: true
+            };
+
+            const finalizeSave = () => {
+                const customList = getCustomCertificates();
+                customList.unshift(newCertObj);
+                saveCustomCertificates(customList);
+                closeAddModal();
+                renderCertificates();
+                showToast(i18n[currentLang].toast_cert_added);
+            };
+
+            if (imageInput.files && imageInput.files[0]) {
+                processImageFile(imageInput.files[0], (dataUrl) => {
+                    saveImageToStorage(newId, dataUrl);
+                    finalizeSave();
+                });
+            } else {
+                finalizeSave();
+            }
+        }
+
+        function deleteCustomCert(certId) {
+            const customList = getCustomCertificates().filter(c => c.id !== certId);
+            saveCustomCertificates(customList);
+
+            const images = getSavedImages();
+            delete images[certId];
+            localStorage.setItem(STORAGE_IMAGES_KEY, JSON.stringify(images));
+
+            renderCertificates();
+        }
+
+        function openResetConfirm() {
+            document.getElementById('resetConfirmModal').classList.remove('hidden');
+        }
+
+        function closeResetConfirm(event) {
+            if (!event || event.target.id === 'resetConfirmModal') {
+                document.getElementById('resetConfirmModal').classList.add('hidden');
+            }
+        }
+
+        function confirmResetData() {
+            localStorage.removeItem(STORAGE_IMAGES_KEY);
+            localStorage.removeItem(STORAGE_CUSTOM_KEY);
+            closeResetConfirm();
+            renderCertificates();
+            showToast(i18n[currentLang].toast_reset_done);
+        }
+
+        let toastTimeout;
+        function showToast(message, isError = false) {
+            const banner = document.getElementById('toastBanner');
+            const textEl = document.getElementById('toastText');
+            const iconEl = document.getElementById('toastIcon');
+
+            textEl.textContent = message;
+            iconEl.className = isError
+                ? 'fa-solid fa-circle-exclamation text-rose-400'
+                : 'fa-solid fa-circle-check text-teal-400';
+
+            banner.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeAddModal();
+                closeResetConfirm();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            applyLanguage();
+        });
+    </script>
+</body>
+</html>
