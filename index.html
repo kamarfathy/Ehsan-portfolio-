@@ -3,651 +3,1022 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The PT's Hand &amp; Brain vs. The Algorithm — Interactive Hub</title>
+  <title>THE HAND vs. THE ALGORITHM — Prof. Haytham M. Elhafez</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f3f8f7;
-      --bg-grad: radial-gradient(circle at 12% 10%, #dff2ee 0%, transparent 45%),
-                 radial-gradient(circle at 88% 14%, #e6eefc 0%, transparent 42%),
-                 #f3f8f7;
-      --surface: rgba(255, 255, 255, 0.92);
-      --surface-solid: #ffffff;
-      --surface-alt: #eef6f4;
-      --text: #10242a;
-      --muted: #4e6b73;
-      --border: rgba(16, 36, 42, 0.12);
-      --accent: #0d7c74;
-      --accent-2: #2563eb;
-      --accent-soft: rgba(13, 124, 116, 0.12);
-      --shadow: 0 14px 36px rgba(13, 38, 46, 0.08);
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --radius-sm: 12px;
-      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body.dark {
-      --bg: #0b1519;
-      --bg-grad: radial-gradient(circle at 15% 10%, rgba(20, 184, 166, 0.16) 0%, transparent 45%),
-                 radial-gradient(circle at 85% 15%, rgba(59, 130, 246, 0.14) 0%, transparent 42%),
-                 #0b1519;
-      --surface: rgba(17, 31, 37, 0.92);
-      --surface-solid: #111f25;
-      --surface-alt: #172a32;
-      --text: #eaf5f4;
-      --muted: #98b5bd;
-      --border: rgba(234, 245, 244, 0.13);
-      --accent: #2dd4bf;
-      --accent-2: #60a5fa;
-      --accent-soft: rgba(45, 212, 191, 0.14);
-      --shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
+      --bg-page: #f8fafc;
+      --ink-main: #0f172a;
+      --ink-muted: #475569;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --indigo: #4f46e5;
+      --indigo-soft: #e0e7ff;
     }
 
     body {
-      margin: 0;
-      font-family: var(--font-sans);
-      background: var(--bg-grad);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 12% 8%, #eef2ff 0%, #f8fafc 42%, #f0fdfa 100%);
+      color: var(--ink-main);
       min-height: 100vh;
-      padding-bottom: 120px;
     }
 
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 20px 16px 40px;
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
     }
 
-    .brand-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.85rem;
-      border: 1px solid var(--border);
+    /* Smooth Chibi Anime Animations */
+    @keyframes auraFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
     }
 
-    .btn {
+    @keyframes auraWave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-14deg); }
+      50% { transform: rotate(8deg); }
+      75% { transform: rotate(-10deg); }
+    }
+
+    @keyframes sparklePulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .aura-float {
+      animation: auraFloat 3.6s ease-in-out infinite;
+    }
+
+    .aura-wave-arm {
+      transform-origin: 64px 158px;
+      animation: auraWave 2.4s ease-in-out infinite;
+    }
+
+    .sparkle-anim {
+      animation: sparklePulse 2.2s ease-in-out infinite;
+    }
+
+    .step-panel {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].synergy-slider {
+      -webkit-appearance: none;
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-solid);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 0.88rem;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4f46e5 0%, #0d9488 100%);
+      outline: none;
       cursor: pointer;
-      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--accent);
+    input[type="range"].synergy-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #0f172a;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+      cursor: grab;
+      transition: transform 0.15s ease;
     }
 
-    .btn.primary {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: transparent;
+    input[type="range"].synergy-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
     }
 
-    body.dark .btn.primary {
-      color: #06201d;
-    }
-
-    .btn.ghost {
-      background: var(--surface-alt);
-    }
-
-    .btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: transparent;
-    }
-
-    body.dark .btn.active {
-      color: #06201d;
-    }
-
-    .card {
-      background: var(--surface);
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 28px 22px;
-    }
-
-    .hero h1 {
-      margin: 8px 0 10px;
-      font-size: clamp(1.5rem, 3.6vw, 2.25rem);
-      line-height: 1.22;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p {
-      margin: 0 auto;
-      max-width: 720px;
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    .quick-nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    .quick-nav a {
-      text-decoration: none;
-      font-size: 0.84rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-weight: 600;
-    }
-
-    .quick-nav a:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    h2.section-title {
-      margin: 0 0 6px;
-      font-size: 1.25rem;
-    }
-
-    p.section-sub {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .audio-box {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    audio {
-      width: 100%;
-      border-radius: var(--radius-sm);
-    }
-
-    .audio-controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .speed-group,
-    .chapters-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chapters-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 10px;
-    }
-
-    .chapter-btn {
-      text-align: left;
-      padding: 11px 13px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .chapter-btn:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .chapter-btn strong {
-      display: block;
-      font-size: 0.9rem;
-    }
-
-    .chapter-btn span {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .local-audio-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .notes-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-
-    .note-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: var(--radius-md);
-      padding: 16px;
-    }
-
-    .note-box.personal {
-      border-left-color: var(--accent-2);
-    }
-
-    .note-author {
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    .note-box.personal .note-author {
-      color: var(--accent-2);
-    }
-
-    .note-quote {
-      margin: 0;
-      font-size: 0.95rem;
-    }
-
-    .turing-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-
-    .turing-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .pill {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .turing-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .turing-feedback {
-      margin-top: 10px;
-      padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
-      display: none;
-    }
-
-    .turing-feedback.show {
-      display: block;
-    }
-
-    .poll-options {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .poll-option {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      cursor: pointer;
-      text-align: left;
-      width: 100%;
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .poll-option.voted {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .note-form {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    textarea {
-      width: 100%;
-      min-height: 82px;
-      padding: 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface-solid);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.94rem;
-      resize: vertical;
-    }
-
-    .wall-list {
-      display: grid;
-      gap: 10px;
-    }
-
-    .wall-item {
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      font-size: 0.92rem;
-    }
-
-    .submit-zone {
-      text-align: center;
-      padding: 24px 20px;
-    }
-
-    .thank-you-panel {
-      display: none;
-      margin-top: 18px;
-      padding: 20px;
-      border-radius: var(--radius-md);
-      background: var(--surface-alt);
-      border: 1px solid var(--accent);
-      text-align: left;
-    }
-
-    .thank-you-panel.show {
-      display: block;
-    }
-
-    .thank-you-grid {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 18px;
-      align-items: center;
-    }
-
-    @media (max-width: 620px) {
-      .thank-you-grid {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        text-align: center;
-      }
-    }
-
-    /* Aura Floating Companion — Strict 1 / 1.08 Aspect Ratio */
-    .aura-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 900;
-    }
-
-    .aura-stage {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      width: 112px;
-      aspect-ratio: 1 / 1.08;
-      pointer-events: auto;
-      z-index: 920;
-      transition: transform 0.28s ease, opacity 0.2s ease;
-    }
-
-    .aura-stage.hidden-mode {
-      display: none;
-    }
-
-    .aura-stage.parked {
-      width: 78px;
-      right: 10px;
-      bottom: 14px;
-      opacity: 0.88;
-    }
-
-    .aura-card {
-      width: 100%;
-      height: 100%;
-      background: var(--surface-solid);
-      border: 1.5px solid var(--accent);
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-      padding: 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-    }
-
-    .aura-svg {
-      width: 100%;
-      height: auto;
-      max-height: 82%;
-      display: block;
-    }
-
-    .aura-label {
-      font-size: 0.7rem;
-      font-weight: 800;
-      color: var(--accent);
-      line-height: 1;
-      letter-spacing: 0.02em;
-    }
-
-    .aura-reopen-btn {
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      z-index: 930;
-      display: none;
-      pointer-events: auto;
-    }
-
-    .aura-reopen-btn.show {
-      display: inline-flex;
-    }
-
-    .aura-drawer {
-      position: fixed;
-      left: 16px;
-      bottom: 16px;
-      width: min(320px, calc(100vw - 32px));
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow);
-      padding: 14px;
-      z-index: 940;
-      pointer-events: auto;
-      display: none;
-    }
-
-    .aura-drawer.open {
-      display: block;
-    }
-
-    .aura-drawer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .aura-drawer-header strong {
-      color: var(--accent);
-      font-size: 0.95rem;
-    }
-
-    .aura-bubble {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 9px 11px;
-      font-size: 0.84rem;
-      margin-bottom: 10px;
-    }
-
-    .dpad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .dpad .spacer {
-      visibility: hidden;
-    }
-
-    .nav-targets,
-    .aura-tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .mini-btn {
-      font-size: 0.76rem;
-      padding: 5px 9px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .mini-btn:hover {
-      border-color: var(--accent);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.06);
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header class="topbar">
-      <span class="brand-tag">Physical Therapy Interactive Hub</span>
-      <button type="button" class="btn" id="themeToggle">Dark Mode</button>
-    </header>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
 
-    <section class="card hero" id="top">
-      <span class="pill">Clinical Debate &amp; Interactive Lab</span>
-      <h1>The PT's Hand &amp; Brain vs. The Algorithm</h1>
-      <p>
-        Explore the audio debate on whether super-intelligence can replace manual physical therapy,
-        read clinical reflections, test your judgment on practical Turing scenarios, and leave a note.
-      </p>
-      <nav class="quick-nav" aria-label="Section navigation">
-        <a href="#audio-section">Audio Debate</a>
-        <a href="#notes-section">Clinical &amp; Personal Notes</a>
-        <a href="#turing-section">Practical Turing Scenarios</a>
-        <a href="#poll-section">Poll &amp; Notes Wall</a>
-        <a href="#submit-section">Submit</a>
-      </nav>
+  <!-- Top Academic Header -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-display font-extrabold text-sm">PT</span>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-teal-700">October 6 University • Faculty of Physical Therapy</p>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900">THE HAND vs. THE ALGORITHM</h1>
+        </div>
+      </div>
+      <div class="text-right">
+        <p class="text-xs font-semibold text-slate-800">For: <span class="text-indigo-700">Prof. Haytham M. Elhafez</span></p>
+        <p class="text-[11px] text-slate-500">By Ehsan Mohamed Fathy • ID: 25001057</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Aura Guide Banner (Proportional Chibi Anime Character) -->
+    <section class="glass-card rounded-3xl p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-5 relative overflow-hidden">
+      <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-teal-100/50 blur-2xl pointer-events-none"></div>
+      <div class="absolute -left-10 -bottom-10 w-40 h-40 rounded-full bg-indigo-100/50 blur-2xl pointer-events-none"></div>
+
+      <!-- Aura Chibi Anime SVG Container -->
+      <div class="relative shrink-0 flex flex-col items-center">
+        <button id="auraAvatarBtn" type="button" title="Click to greet Aura!" class="group focus:outline-none">
+          <div id="auraSvgWrapper" class="w-36 h-44 sm:w-40 sm:h-48 aura-float transition-transform duration-300 group-hover:scale-105">
+            <!-- Injected by JS for dynamic expressions -->
+          </div>
+        </button>
+        <span class="mt-1 inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 text-white shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+          Aura • Clinical AI Guide
+        </span>
+      </div>
+
+      <!-- Aura Speech Bubble -->
+      <div class="flex-1 text-center sm:text-left space-y-2.5 z-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold">
+          <span>Interactive Studio • Special Edition</span>
+        </div>
+        <h2 id="auraHeadline" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+          Hello Prof. Haytham! I’m <span class="text-teal-600">Aura</span>.
+        </h2>
+        <p id="auraSpeech" class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          Welcome! Ehsan built this fresh interactive experience just for you—no repeated assignment slides, just quick clinical decisions and a live debate hook for our session.
+        </p>
+      </div>
     </section>
 
-    <section class="card" id="audio-section">
-      <h2 class="section-title">Audio Debate Player</h2>
-      <p class="section-sub">
-        Play directly inside the page using the embedded player (<code>Will_Super_Intelligence_Replace_Physical_Therapists.m4a</code>).
-      </p>
-      <div class="audio-box">
-        <audio id="debateAudio" controls preload="metadata">
-          <source src="Will_Super_Intelligence_Replace_Physical_Therapists.m4a" type="audio/mp4" />
-          <source src="Will_Super_Intelligence_Replace_Physical_Therapists.m4a" type="audio/mpeg" />
-          Your browser does not support the embedded audio element.
-        </audio>
+    <!-- Interactive Progress Stepper (Hidden on Thank You Screen) -->
+    <nav id="stepperNav" aria-label="Progress" class="grid grid-cols-4 gap-2 sm:gap-3">
+      <button type="button" data-step="1" class="step-tab flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl border text-xs sm:text-sm font-bold transition-all">
+        <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">1</span>
+        <span>Bedside Cases</span>
+      </button>
+      <button type="button" data-step="2" class="step-tab flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl border text-xs sm:text-sm font-bold transition-all">
+        <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">2</span>
+        <span>Synergy Slider</span>
+      </button>
+      <button type="button" data-step="3" class="step-tab flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl border text-xs sm:text-sm font-bold transition-all">
+        <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">3</span>
+        <span>Debate Hook</span>
+      </button>
+      <button type="button" data-step="4" class="step-tab flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl border text-xs sm:text-sm font-bold transition-all">
+        <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">4</span>
+        <span>Your Note</span>
+      </button>
+    </nav>
 
-        <div class="audio-controls-row">
-          <div>
-            <strong id="audioStatus">Ready — Embedded Audio Player</strong>
+    <!-- ================= STEP 1: BEDSIDE CLINICAL CHALLENGE ================= -->
+    <section id="step-1" class="step-panel glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Step 1 of 4 • Clinical Judgment</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">When Data Meets Bedside Reality</h3>
+        </div>
+        <span id="caseCounterBadge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">0 / 3 Completed</span>
+      </div>
+
+      <!-- Case Selector Pills -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="caseSelectorGrid">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Active Case Card -->
+      <div id="activeCaseContainer" class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-4 sm:p-5 space-y-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="goToStep(2)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-sm transition">
+          <span>Next: Synergy Balance</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= STEP 2: SYNERGY BALANCE SLIDER ================= -->
+    <section id="step-2" class="step-panel hidden glass-card rounded-3xl p-5 sm:p-7 space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Step 2 of 4 • Interactive Calibration</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Calibrate the Ideal Clinical Balance</h3>
+        <p class="text-sm text-slate-600 mt-1">Slide between pure algorithmic automation and hands-on clinical expertise to see how care quality shifts.</p>
+      </div>
+
+      <div class="space-y-4 bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold">
+          <span class="text-indigo-700">🤖 Algorithm: <span id="algoPct">40%</span></span>
+          <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-800 shadow-xs" id="synergyModeBadge">Optimal Co-Pilot Zone</span>
+          <span class="text-teal-700">🤲 PT Hand & Brain: <span id="handPct">60%</span></span>
+        </div>
+
+        <input id="synergyRange" type="range" min="0" max="100" value="60" class="synergy-slider" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div class="p-4 rounded-xl bg-white border border-indigo-100">
+            <p class="text-xs font-bold uppercase tracking-wide text-indigo-600">What the Algorithm Handles</p>
+            <p id="algoRoleText" class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+              Screens gait kinematics in seconds, flags asymmetry trends, and automates session documentation.
+            </p>
           </div>
-          <div class="speed-group" role="group" aria-label="Playback speed">
-            <button type="button" class="btn speed-btn active" data-rate="1">1x</button>
-            <button type="button" class="btn speed-btn" data-rate="1.25">1.25x</button>
-            <button type="button" class="btn speed-btn" data-rate="1.5">1.5x</button>
+          <div class="p-4 rounded-xl bg-white border border-teal-100">
+            <p class="text-xs font-bold uppercase tracking-wide text-teal-600">What Your Hand & Brain Lead</p>
+            <p id="handRoleText" class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+              Reads tissue end-feel, calms patient fear-avoidance, and adapts Grade III mobilization in real time.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <button type="button" onclick="goToStep(1)" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-bold transition">
+          ← Back
+        </button>
+        <button type="button" onclick="goToStep(3)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-sm transition">
+          <span>Next: Live Debate Hook</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= STEP 3: LIVE DEBATE HOOK ================= -->
+    <section id="step-3" class="step-panel hidden glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Step 3 of 4 • Shape Our Live Discussion</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Which Question Should Kick Off Our Live Session?</h3>
+        <p class="text-sm text-slate-600 mt-1">Pick the topic you are most excited to challenge us on—your choice automatically links to your note pad.</p>
+      </div>
+
+      <div id="debateOptionsGrid" class="space-y-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <div id="debateFeedbackBox" class="hidden rounded-2xl bg-teal-50/90 border border-teal-200 p-4 text-sm text-teal-900">
+        <!-- Populated on selection -->
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <button type="button" onclick="goToStep(2)" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-bold transition">
+          ← Back
+        </button>
+        <button type="button" onclick="goToStep(4)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-sm transition">
+          <span>Next: Professor's Note</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= STEP 4: PROFESSOR'S NOTE PAD & FINAL PAGE SUBMIT ================= -->
+    <section id="step-4" class="step-panel hidden space-y-6">
+
+      <!-- Note Pad Card -->
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Step 4 of 4 • Direct Feedback</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Prof. Haytham’s Note & Reflection Pad</h3>
+          </div>
+          <span id="saveStatusBadge" class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">Auto-saved locally</span>
+        </div>
+
+        <p class="text-sm text-slate-600">
+          Write any thought, clinical question, or challenge you would like Ehsan to address during the discussion:
+        </p>
+
+        <!-- Quick Prompt Chips -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="insertPromptTag('Clinical question for Ehsan: ')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 transition">
+            + Clinical Question
+          </button>
+          <button type="button" onclick="insertPromptTag('Key point to debate in class: ')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 hover:bg-teal-50 hover:text-teal-700 text-slate-700 transition">
+            + Debate Point
+          </button>
+          <button type="button" onclick="insertPromptTag('Feedback on the interactive concept: ')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 hover:bg-amber-50 hover:text-amber-700 text-slate-700 transition">
+            + Concept Feedback
+          </button>
+        </div>
+
+        <textarea
+          id="profNoteInput"
+          rows="5"
+          placeholder="Type your note, question, or reflection here, Prof. Haytham..."
+          class="w-full rounded-2xl border border-slate-300 focus:border-teal-600 focus:ring-4 focus:ring-teal-500/10 p-4 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 outline-none transition resize-y bg-white"
+        ></textarea>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <span id="noteCharCount">0 words • 0 characters</span>
+          <button type="button" onclick="clearNote()" class="text-slate-500 hover:text-rose-600 font-semibold transition">Clear Note</button>
+        </div>
+      </div>
+
+      <!-- Noble Closing Statement -->
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-48 h-48 bg-teal-500/10 rounded-full blur-2xl pointer-events-none"></div>
+        <p class="text-xs font-bold uppercase tracking-widest text-teal-300">A Noble Vision</p>
+        <blockquote class="mt-3 text-base sm:text-lg font-semibold leading-relaxed text-slate-100">
+          “Algorithms can measure angles, speed, and symmetry—but only a dedicated Physical Therapist can feel courage returning to a healing limb, restore human dignity through touch, and turn science into hope.”
+        </blockquote>
+        <p class="mt-4 text-xs sm:text-sm text-slate-300">
+          Dedicated with sincere respect to <strong class="text-white">Prof. Haytham M. Elhafez</strong> — <span class="text-teal-300">Ehsan Mohamed Fathy (ID: 25001057)</span>
+        </p>
+      </div>
+
+      <!-- Final Page Navigation & Whole-Page Submit Button -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 pb-6">
+        <button type="button" onclick="goToStep(3)" class="w-full sm:w-auto px-5 py-3 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-bold transition">
+          ← Back to Step 3
+        </button>
+
+        <button type="button" onclick="submitFullSession()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-teal-600 to-indigo-600 hover:from-teal-500 hover:to-indigo-500 text-white text-sm sm:text-base font-extrabold shadow-lg shadow-teal-600/20 transition transform hover:-translate-y-0.5">
+          <span>Submit Complete Session</span>
+          <span>✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= FINAL THANK YOU & CELEBRATION SCREEN ================= -->
+    <section id="thankYouScreen" class="hidden step-panel glass-card rounded-3xl p-6 sm:p-9 text-center space-y-6 border-2 border-teal-200">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-extrabold uppercase tracking-wider">
+        <span>Session Submitted Successfully</span>
+      </div>
+
+      <div class="space-y-2 max-w-xl mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          Thank You, Prof. Haytham M. Elhafez!
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          Aura here! Your bedside choices, synergy calibration, debate topic, and personal note have been captured. Ehsan is honored by your time and looks forward to discussing these insights with you live!
+        </p>
+      </div>
+
+      <!-- Complete Session Summary Card -->
+      <div class="text-left bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-3 max-w-2xl mx-auto">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Complete Session Record</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200/70">
+            <span class="text-xs font-bold text-teal-700 block">1. Bedside Cases Explored</span>
+            <strong id="summaryCases" class="text-slate-900 mt-0.5 block">0 / 3 Cases</strong>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200/70">
+            <span class="text-xs font-bold text-indigo-700 block">2. Synergy Calibration</span>
+            <strong id="summarySynergy" class="text-slate-900 mt-0.5 block">60% PT Hand / 40% Algorithm</strong>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200/70 sm:col-span-2">
+            <span class="text-xs font-bold text-teal-700 block">3. Selected Live Debate Hook</span>
+            <strong id="summaryDebate" class="text-slate-900 mt-0.5 block">Not selected yet</strong>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200/70 sm:col-span-2">
+            <span class="text-xs font-bold text-indigo-700 block">4. Professor’s Note</span>
+            <p id="summaryNote" class="text-slate-800 mt-1 whitespace-pre-wrap text-sm italic">No written note added.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export & Edit Actions -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button type="button" onclick="copyCompleteSummary()" id="copySummaryBtn" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition">
+          Copy Complete Summary
+        </button>
+        <button type="button" onclick="downloadTxtReport()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-bold transition">
+          Download .txt Report
+        </button>
+        <button type="button" onclick="editSession()" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-bold transition">
+          ← Edit Responses
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==========================================
+    // 1. SMOOTH, PROPORTIONAL CHIBI ANIME AURA SVG
+    // ==========================================
+    function renderAuraSVG(mood = 'welcome') {
+      // mood: 'welcome' | 'thinking' | 'sparkle'
+      const isSparkle = mood === 'sparkle';
+      const isThinking = mood === 'thinking';
+
+      const mouthPath = isSparkle
+        ? 'M 94 114 Q 100 123 106 114 Z'
+        : isThinking
+        ? 'M 96 116 Q 100 114 104 116'
+        : 'M 93 114 Q 100 120 107 114';
+
+      const mouthFill = isSparkle ? '#fb7185' : 'none';
+
+      const leftBrow = isThinking
+        ? 'M 75 84 Q 83 80 90 83'
+        : 'M 75 85 Q 83 81 90 84';
+
+      const rightBrow = isThinking
+        ? 'M 110 81 Q 117 77 125 81'
+        : 'M 110 84 Q 117 81 125 85';
+
+      const sparkles = isSparkle
+        ? `
+          <g class="sparkle-anim" fill="#f59e0b">
+            <path d="M 32 45 L 35 53 L 43 56 L 35 59 L 32 67 L 29 59 L 21 56 L 29 53 Z"/>
+            <path d="M 168 38 L 170 44 L 176 46 L 170 48 L 168 54 L 166 48 L 160 46 L 166 44 Z" fill="#14b8a6"/>
+            <circle cx="165" cy="95" r="3" fill="#6366f1"/>
+            <circle cx="36" cy="105" r="2.5" fill="#14b8a6"/>
+          </g>
+        `
+        : '';
+
+      return `
+        <svg viewBox="0 0 200 240" class="w-full h-full overflow-visible drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e293b"/>
+              <stop offset="55%" stop-color="#0f172a"/>
+              <stop offset="100%" stop-color="#020617"/>
+            </linearGradient>
+            <linearGradient id="eyeGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#020617"/>
+              <stop offset="65%" stop-color="#1e293b"/>
+              <stop offset="100%" stop-color="#334155"/>
+            </linearGradient>
+            <linearGradient id="coatGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#f1f5f9"/>
+            </linearGradient>
+          </defs>
+
+          ${sparkles}
+
+          <!-- Back Long Straight Black Hair -->
+          <path d="M 52 72 C 42 125, 44 175, 50 212 C 62 216, 70 210, 74 195 L 126 195 C 130 210, 138 216, 150 212 C 156 175, 158 125, 148 72 Z" fill="url(#hairGrad)"/>
+
+          <!-- Subtle Hair Shine Back -->
+          <path d="M 54 115 Q 52 155 55 190" stroke="#334155" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.5"/>
+          <path d="M 146 115 Q 148 155 145 190" stroke="#334155" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.5"/>
+
+          <!-- Waving Left Arm (Animated smoothly) -->
+          <g class="${mood === 'welcome' || mood === 'sparkle' ? 'aura-wave-arm' : ''}">
+            <path d="M 68 152 C 52 142, 42 128, 44 116 C 46 110, 54 110, 56 117 C 58 125, 64 134, 74 142 Z" fill="url(#coatGrad)" stroke="#cbd5e1" stroke-width="1.5"/>
+            <!-- Cute Chibi Hand -->
+            <circle cx="48" cy="113" r="6.5" fill="#ffe4d6" stroke="#f1c2ad" stroke-width="1"/>
+          </g>
+
+          <!-- Right Arm Resting -->
+          <path d="M 132 152 C 146 162, 152 178, 148 190 C 145 195, 138 194, 136 188 C 134 180, 130 170, 126 164 Z" fill="url(#coatGrad)" stroke="#cbd5e1" stroke-width="1.5"/>
+          <circle cx="143" cy="191" r="6" fill="#ffe4d6" stroke="#f1c2ad" stroke-width="1"/>
+
+          <!-- Chibi Torso & Physical Therapy Lab Coat -->
+          <path d="M 72 142 L 128 142 L 136 218 C 115 224, 85 224, 64 218 Z" fill="url(#coatGrad)" stroke="#cbd5e1" stroke-width="1.8"/>
+          <!-- Inner Scrub Top (Teal) -->
+          <path d="M 86 142 L 100 166 L 114 142 Z" fill="#0d9488"/>
+          <!-- Coat Lapels -->
+          <path d="M 86 142 L 100 166 L 91 174 L 79 148 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+          <path d="M 114 142 L 100 166 L 109 174 L 121 148 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+          <!-- Pocket & Badge -->
+          <rect x="108" y="178" width="16" height="14" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+          <rect x="110" y="174" width="12" height="4" rx="1.5" fill="#4f46e5"/>
+          <!-- Coat Buttons -->
+          <circle cx="100" cy="182" r="2" fill="#94a3b8"/>
+          <circle cx="100" cy="196" r="2" fill="#94a3b8"/>
+
+          <!-- Neck -->
+          <rect x="93" y="128" width="14" height="16" rx="6" fill="#fbd3c1"/>
+
+          <!-- Proportional Chibi Anime Head (Smooth Jaw & Cheeks) -->
+          <path d="M 60 82 C 60 50, 140 50, 140 82 C 140 112, 122 132, 100 132 C 78 132, 60 112, 60 82 Z" fill="#ffe4d6" stroke="#f1c2ad" stroke-width="1.2"/>
+
+          <!-- Soft Anime Blush -->
+          <ellipse cx="73" cy="107" rx="7" ry="3.5" fill="#fda4af" opacity="0.55"/>
+          <ellipse cx="127" cy="107" rx="7" ry="3.5" fill="#fda4af" opacity="0.55"/>
+
+          <!-- Anime Eyebrows -->
+          <path d="${leftBrow}" stroke="#0f172a" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="${rightBrow}" stroke="#0f172a" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+          <!-- Expressive Obsidian Black Anime Eyes -->
+          <!-- Left Eye -->
+          <g>
+            <ellipse cx="82" cy="96" rx="8.5" ry="10.5" fill="url(#eyeGrad)"/>
+            <!-- Upper Eyelash Line -->
+            <path d="M 72 92 Q 82 83 92 91" stroke="#020617" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <!-- Dual Anime Catchlights -->
+            <circle cx="79" cy="92" r="3" fill="#ffffff"/>
+            <circle cx="85" cy="100" r="1.5" fill="#ffffff" opacity="0.9"/>
+            <!-- Lower Iris Reflection -->
+            <path d="M 77 103 Q 82 106 87 103" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- Right Eye -->
+          <g>
+            <ellipse cx="118" cy="96" rx="8.5" ry="10.5" fill="url(#eyeGrad)"/>
+            <!-- Upper Eyelash Line -->
+            <path d="M 108 91 Q 118 83 128 92" stroke="#020617" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <!-- Dual Anime Catchlights -->
+            <circle cx="115" cy="92" r="3" fill="#ffffff"/>
+            <circle cx="121" cy="100" r="1.5" fill="#ffffff" opacity="0.9"/>
+            <!-- Lower Iris Reflection -->
+            <path d="M 113 103 Q 118 106 123 103" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- Cute Tiny Nose -->
+          <path d="M 99 104 L 101 107" stroke="#e09f87" stroke-width="1.6" stroke-linecap="round"/>
+
+          <!-- Mouth -->
+          <path d="${mouthPath}" stroke="#be123c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="${mouthFill}"/>
+
+          <!-- Anime Front Hair Crown & Layered Bangs -->
+          <path d="M 55 86 C 53 45, 76 32, 100 32 C 124 32, 147 45, 145 86 C 142 74, 136 66, 130 62 C 128 74, 124 81, 119 85 C 118 73, 113 64, 108 60 C 105 73, 102 82, 98 86 C 95 74, 91 64, 86 60 C 82 72, 77 80, 72 84 C 68 73, 63 67, 55 86 Z" fill="url(#hairGrad)"/>
+
+          <!-- Side Face-Framing Hair Locks -->
+          <path d="M 56 76 C 53 105, 56 135, 64 156 C 65 135, 63 108, 63 86 Z" fill="url(#hairGrad)"/>
+          <path d="M 144 76 C 147 105, 144 135, 136 156 C 135 135, 137 108, 137 86 Z" fill="url(#hairGrad)"/>
+
+          <!-- Glossy Anime Hair Halo Highlights -->
+          <path d="M 73 50 Q 82 47 89 51" stroke="#475569" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M 111 51 Q 118 47 127 50" stroke="#475569" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+          <!-- Clinical Hairpin Accent (Teal & Indigo) -->
+          <rect x="124" y="62" width="11" height="4" rx="2" transform="rotate(18 124 62)" fill="#14b8a6"/>
+          <rect x="122" y="67" width="9" height="3.5" rx="1.75" transform="rotate(18 122 67)" fill="#6366f1"/>
+        </svg>
+      `;
+    }
+
+    // ==========================================
+    // 2. INTERACTIVE DATA & STATE
+    // ==========================================
+    const casesData = [
+      {
+        id: 'acl',
+        shortTitle: 'Case A: Post-ACL Guarding',
+        tag: 'Orthopedic Knee',
+        scenario: '6 weeks post-ACL reconstruction. The camera sensor reads 72° knee flexion—13° behind schedule—and flags "non-compliance."',
+        algoView: 'Flags delayed ROM progression and recommends increasing passive flexion torque immediately.',
+        options: [
+          {
+            label: 'Follow the algorithm and push passive flexion torque',
+            isBest: false,
+            feedback: 'Not quite! Pushing through protective muscle guarding risks pain spikes and reflex spasm.'
+          },
+          {
+            label: 'Palpate for protective hamstring guarding & address fear first',
+            isBest: true,
+            feedback: 'Spot on! Your hands feel protective guarding and anxiety that a 2D angle sensor cannot detect.'
+          }
+        ]
+      },
+      {
+        id: 'gait',
+        shortTitle: 'Case B: Subtle Gait Drift',
+        tag: 'Biomechanics',
+        scenario: 'AI gait analysis detects a 4% drop in single-limb stance time during the final 5 minutes of a rehab session.',
+        algoView: 'Detects micro-asymmetry invisible to the naked eye and alerts the therapist to early neuromuscular fatigue.',
+        options: [
+          {
+            label: 'Use the AI alert to pause high-load drills and check patient fatigue',
+            isBest: true,
+            feedback: 'Exactly! Here the algorithm acts as an early-warning co-pilot while you verify how the patient feels.'
+          },
+          {
+            label: 'Ignore the sensor and finish all remaining sets anyway',
+            isBest: false,
+            feedback: 'Ignoring early kinematic drift can lead to compensatory movement patterns or overload.'
+          }
+        ]
+      },
+      {
+        id: 'shoulder',
+        shortTitle: 'Case C: End-Feel Resistance',
+        tag: 'Manual Therapy',
+        scenario: 'Patient with adhesive capsulitis (frozen shoulder). Digital goniometer shows identical abduction angles across two visits.',
+        algoView: 'Reports "0° change in abduction angle—plateau detected."',
+        options: [
+          {
+            label: 'Assess capsular end-feel manually—softer end-feel signals tissue remodeling',
+            isBest: true,
+            feedback: 'Yes! Tactile end-feel reveals capsular softening before degree numbers shift on a screen.'
+          },
+          {
+            label: 'Discharge the patient because the angle graph is flat',
+            isBest: false,
+            feedback: 'Numbers alone miss subtle qualitative changes in tissue resistance that only hands can feel.'
+          }
+        ]
+      }
+    ];
+
+    const debateTopics = [
+      {
+        id: 'ethics',
+        title: '1. Clinical & Ethical Boundaries',
+        question: 'Where should we draw the non-negotiable line between AI decision support and clinician accountability in PT practice?',
+        auraReply: 'Love that choice! Defining clear ethical guardrails is the #1 question future clinicians must master.'
+      },
+      {
+        id: 'tactile',
+        title: '2. Protecting Tactile Intuition in Students',
+        question: 'How do we train physical therapy students to trust their hands and end-feel before looking at a sensor screen?',
+        auraReply: 'Brilliant! Nothing replaces hands-on palpation skill—this will spark a great discussion in class!'
+      },
+      {
+        id: 'workflow',
+        title: '3. Reclaiming Time for Hands-On Care',
+        question: 'If AI cuts documentation and gait-scoring time in half, how should clinics reinvest those saved minutes with patients?',
+        auraReply: 'So practical! Turning saved screen time into deeper manual therapy is the ultimate win-win.'
+      }
+    ];
+
+    const state = {
+      currentStep: 1,
+      activeCaseIndex: 0,
+      completedCases: {},
+      synergyHandPct: 60,
+      selectedDebateId: null,
+      noteText: localStorage.getItem('ehsan_prof_haytham_note') || ''
+    };
+
+    // ==========================================
+    // 3. UI RENDERING & NAVIGATION
+    // ==========================================
+    function updateAura(mood, headline, speech) {
+      document.getElementById('auraSvgWrapper').innerHTML = renderAuraSVG(mood);
+      if (headline) document.getElementById('auraHeadline').innerHTML = headline;
+      if (speech) document.getElementById('auraSpeech').textContent = speech;
+    }
+
+    function goToStep(stepNum) {
+      state.currentStep = stepNum;
+
+      // Show stepper & hide thank-you screen
+      document.getElementById('stepperNav').classList.remove('hidden');
+      document.getElementById('thankYouScreen').classList.add('hidden');
+
+      for (let i = 1; i <= 4; i++) {
+        const panel = document.getElementById(`step-${i}`);
+        if (i === stepNum) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      }
+
+      // Update Stepper Tabs styling
+      document.querySelectorAll('.step-tab').forEach(tab => {
+        const s = Number(tab.dataset.step);
+        const badge = tab.querySelector('span:first-child');
+        if (s === stepNum) {
+          tab.className = 'step-tab flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl border-2 border-slate-900 bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-sm transition-all';
+          badge.className = 'w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold bg-teal-400 text-slate-950';
+        } else {
+          tab.className = 'step-tab flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl border border-slate-200 bg-white/80 hover:bg-white text-slate-600 text-xs sm:text-sm font-bold transition-all';
+          badge.className = 'w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold bg-slate-100 text-slate-700';
+        }
+      });
+
+      // Aura contextual guidance per step
+      if (stepNum === 1) {
+        updateAura(
+          'welcome',
+          'Step 1: Test the <span class="text-teal-600">Bedside Cases</span>!',
+          'Click through the 3 quick clinical scenarios below and see where the algorithm stops and the therapist takes the lead.'
+        );
+      } else if (stepNum === 2) {
+        updateAura(
+          'thinking',
+          'Step 2: Find the <span class="text-indigo-600">Sweet Spot</span>!',
+          'Drag the slider to balance algorithmic speed with human clinical judgment. Notice how both sides complement each other!'
+        );
+      } else if (stepNum === 3) {
+        updateAura(
+          'sparkle',
+          'Step 3: Pick Our <span class="text-teal-600">Live Debate Hook</span>!',
+          'Choose the question you want to challenge us with first—I will link it straight into your note pad!'
+        );
+      } else if (stepNum === 4) {
+        updateAura(
+          'welcome',
+          'Step 4: Leave Your <span class="text-indigo-600">Professor’s Note</span>!',
+          'Jot down any thoughts or questions for Ehsan, then hit Submit Complete Session at the bottom of the page!'
+        );
+      }
+    }
+
+    // ==========================================
+    // 4. STEP 1: BEDSIDE CASES LOGIC
+    // ==========================================
+    function renderCases() {
+      const grid = document.getElementById('caseSelectorGrid');
+      const completedCount = Object.keys(state.completedCases).length;
+      document.getElementById('caseCounterBadge').textContent = `${completedCount} / ${casesData.length} Completed`;
+
+      grid.innerHTML = casesData.map((c, idx) => {
+        const isActive = idx === state.activeCaseIndex;
+        const isDone = Boolean(state.completedCases[c.id]);
+        return `
+          <button type="button" onclick="selectCase(${idx})"
+            class="text-left p-3.5 rounded-2xl border transition-all ${
+              isActive
+                ? 'border-teal-600 bg-teal-50/70 shadow-xs'
+                : 'border-slate-200 bg-white hover:border-slate-300'
+            }">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider ${isActive ? 'text-teal-700' : 'text-slate-500'}">${c.tag}</span>
+              ${isDone ? '<span class="text-xs font-extrabold text-emerald-600">✓ Done</span>' : ''}
+            </div>
+            <p class="text-sm font-extrabold text-slate-900 mt-1">${c.shortTitle}</p>
+          </button>
+        `;
+      }).join('');
+
+      const activeCase = casesData[state.activeCaseIndex];
+      const chosenOptIdx = state.completedCases[activeCase.id];
+
+      const container = document.getElementById('activeCaseContainer');
+      container.innerHTML = `
+        <div class="space-y-2">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-xs font-bold">Clinical Scenario</span>
+          <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">${activeCase.scenario}</p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-white border border-indigo-100 flex items-start gap-3">
+          <span class="text-lg">🤖</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wide text-indigo-600">Algorithm Readout</p>
+            <p class="text-sm text-slate-700 mt-0.5">${activeCase.algoView}</p>
           </div>
         </div>
 
-        <div class="chapters-grid">
-          <button type="button" class="chapter-btn" data-time="0">
-            <strong>01. Framing the Debate</strong>
-            <span>Start • 00:00</span>
+        <div class="space-y-2.5">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">How should the Physical Therapist respond?</p>
+          ${activeCase.options.map((opt, oIdx) => {
+            const isSelected = chosenOptIdx === oIdx;
+            let btnStyle = 'border-slate-200 bg-white hover:border-teal-500 text-slate-800';
+            if (isSelected) {
+              btnStyle = opt.isBest
+                ? 'border-emerald-600 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-500/20'
+                : 'border-amber-500 bg-amber-50 text-amber-950';
+            }
+            return `
+              <button type="button" onclick="answerCase('${activeCase.id}', ${oIdx})"
+                class="w-full text-left p-3.5 rounded-xl border text-sm font-semibold transition-all flex items-center justify-between gap-3 ${btnStyle}">
+                <span>${opt.label}</span>
+                ${isSelected ? `<span class="text-xs font-extrabold shrink-0">${opt.isBest ? '✓ Best Clinical Call' : 'Reconsider'}</span>` : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${
+          chosenOptIdx !== undefined
+            ? `<div class="p-3.5 rounded-xl text-sm font-medium ${
+                activeCase.options[chosenOptIdx].isBest
+                  ? 'bg-emerald-100/80 text-emerald-950 border border-emerald-200'
+                  : 'bg-amber-100/80 text-amber-950 border border-amber-200'
+              }">
+                <strong>Aura’s Take:</strong> ${activeCase.options[chosenOptIdx].feedback}
+              </div>`
+            : ''
+        }
+      `;
+    }
+
+    function selectCase(idx) {
+      state.activeCaseIndex = idx;
+      renderCases();
+    }
+
+    function answerCase(caseId, optIdx) {
+      state.completedCases[caseId] = optIdx;
+      const activeCase = casesData.find(c => c.id === caseId);
+      const isBest = activeCase.options[optIdx].isBest;
+      updateAura(
+        isBest ? 'sparkle' : 'thinking',
+        isBest ? 'Spot on, <span class="text-teal-600">Prof. Haytham</span>!' : 'Let’s look closer at the <span class="text-indigo-600">patient</span>!',
+        activeCase.options[optIdx].feedback
+      );
+      renderCases();
+    }
+
+    // ==========================================
+    // 5. STEP 2: SYNERGY SLIDER LOGIC
+    // ==========================================
+    const synergyRange = document.getElementById('synergyRange');
+    synergyRange.addEventListener('input', e => {
+      const hand = Number(e.target.value);
+      const algo = 100 - hand;
+      state.synergyHandPct = hand;
+
+      document.getElementById('handPct').textContent = `${hand}%`;
+      document.getElementById('algoPct').textContent = `${algo}%`;
+
+      const modeBadge = document.getElementById('synergyModeBadge');
+      const algoText = document.getElementById('algoRoleText');
+      const handText = document.getElementById('handRoleText');
+
+      if (hand < 35) {
+        modeBadge.textContent = '⚠️ Over-Automated Risk';
+        algoText.textContent = 'Dominates decision-making with raw numbers, risking missed emotional trauma or tissue guarding.';
+        handText.textContent = 'Reduced to passive supervision—clinical intuition and healing touch are underutilized.';
+      } else if (hand <= 75) {
+        modeBadge.textContent = '✨ Optimal Co-Pilot Zone';
+        algoText.textContent = 'Screens gait kinematics in seconds, flags asymmetry trends, and automates session documentation.';
+        handText.textContent = 'Reads tissue end-feel, calms patient fear-avoidance, and adapts Grade III mobilization in real time.';
+      } else {
+        modeBadge.textContent = '🤲 Traditional Manual Focus';
+        algoText.textContent = 'Minimal digital tracking—clinician spends extra manual hours logging progress and angles.';
+        handText.textContent = 'Deep tactile empathy and hands-on mastery, though missing high-speed kinematic analytics.';
+      }
+    });
+
+    // ==========================================
+    // 6. STEP 3: LIVE DEBATE HOOK LOGIC
+    // ==========================================
+    function renderDebateOptions() {
+      const grid = document.getElementById('debateOptionsGrid');
+      grid.innerHTML = debateTopics.map(topic => {
+        const isSelected = state.selectedDebateId === topic.id;
+        return `
+          <button type="button" onclick="selectDebateTopic('${topic.id}')"
+            class="w-full text-left p-4 rounded-2xl border transition-all ${
+              isSelected
+                ? 'border-teal-600 bg-teal-50/80 shadow-xs ring-2 ring-teal-500/20'
+                : 'border-slate-200 bg-white hover:border-indigo-300'
+            }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider ${isSelected ? 'text-teal-700' : 'text-indigo-600'}">${topic.title}</span>
+              ${isSelected ? '<span class="px-2.5 py-0.5 rounded-full bg-teal-600 text-white text-[11px] font-bold">Selected for Live Session ✓</span>' : ''}
+            </div>
+            <p class="text-sm sm:text-base font-bold text-slate-900 mt-1.5">${topic.question}</p>
           </button>
-          <button type="button" class="chapter-btn" data-time="180">
-            <strong>02. AI Diagnostics &amp; Data</strong>
-            <span>Jump to • 03:00</span>
-          </button>
-          <button type="button" class="chapter-btn" data-time="540">
-            <strong>03. Manual Touch &amp; Tissue</strong>
-            <span>Jump to • 09:00</span>
-          </button>
-          <button type="button" class="chapter-btn" data-time="900">
-            <strong>04. Clinical Synthesis</strong>
-            <span>Jump to • 15:00</span>
+        `;
+      }).join('');
+    }
+
+    function selectDebateTopic(topicId) {
+      state.selectedDebateId = topicId;
+      const topic = debateTopics.find(t => t.id === topicId);
+      renderDebateOptions();
+
+      const fb = document.getElementById('debateFeedbackBox');
+      fb.classList.remove('hidden');
+      fb.innerHTML = `<strong>Aura:</strong> ${topic.auraReply} <em>(Linked to your Note Pad in Step 4)</em>`;
+
+      updateAura('sparkle', 'Great Debate Hook Selected!', topic.auraReply);
+
+      // Automatically link to Note Pad if not already included
+      const noteEl = document.getElementById('profNoteInput');
+      const linkLine = `[Live Debate Hook: ${topic.title}]`;
+      if (!noteEl.value.includes('[Live Debate Hook:')) {
+        noteEl.value = noteEl.value.trim()
+          ? `${linkLine}\n${noteEl.value}`
+          : `${linkLine}\n`;
+        saveNoteState();
+      }
+    }
+
+    // ==========================================
+    // 7. STEP 4: NOTE PAD & WHOLE-PAGE SUBMIT
+    // ==========================================
+    const profNoteInput = document.getElementById('profNoteInput');
+    profNoteInput.value = state.noteText;
+
+    function saveNoteState() {
+      state.noteText = profNoteInput.value;
+      localStorage.setItem('ehsan_prof_haytham_note', state.noteText);
+      const trimmed = state.noteText.trim();
+      const words = trimmed ? trimmed.split(/\s+/).length : 0;
+      document.getElementById('noteCharCount').textContent = `${words} words • ${state.noteText.length} characters`;
+      const badge = document.getElementById('saveStatusBadge');
+      badge.textContent = 'Saved just now ✓';
+    }
+
+    profNoteInput.addEventListener('input', saveNoteState);
+    saveNoteState();
+
+    function insertPromptTag(tagText) {
+      const current = profNoteInput.value;
+      profNoteInput.value = current && !current.endsWith('\n') ? `${current}\n${tagText}` : `${current}${tagText}`;
+      profNoteInput.focus();
+      saveNoteState();
+    }
+
+    function clearNote() {
+      profNoteInput.value = '';
+      saveNoteState();
+    }
+
+    function buildFullSummaryText() {
+      const completedCount = Object.keys(state.completedCases).length;
+      const selectedTopic = debateTopics.find(t => t.id === state.selectedDebateId);
+      const debateLabel = selectedTopic ? `${selectedTopic.title} — "${selectedTopic.question}"` : 'Not selected';
+      const noteContent = state.noteText.trim() || 'No written note added.';
+
+      return [
+        '====================================================',
+        'THE HAND vs. THE ALGORITHM — Interactive Session',
+        'Prepared by: Ehsan Mohamed Fathy (ID: 25001057)',
+        'Faculty of Physical Therapy • October 6 University',
+        'Dedicated to: Prof. Haytham M. Elhafez',
+        '====================================================',
+        '',
+        `1. Bedside Cases Explored: ${completedCount} / ${casesData.length}`,
+        `2. Synergy Balance Calibration: ${state.synergyHandPct}% PT Hand & Brain / ${100 - state.synergyHandPct}% Algorithm`,
+        `3. Selected Live Debate Hook: ${debateLabel}`,
+        '',
+        '4. Prof. Haytham’s Note & Reflection:',
+        noteContent,
+        '',
+        '===================================================='
+      ].join('\n');
+    }
+
+    function submitFullSession() {
+      // Hide steps & stepper
+      document.getElementById('stepperNav').classList.add('hidden');
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`step-${i}`).classList.add('hidden');
+      }
+
+      // Populate summary fields
+      const completedCount = Object.keys(state.completedCases).length;
+      const selectedTopic = debateTopics.find(t => t.id === state.selectedDebateId);
+
+      document.getElementById('summaryCases').textContent = `${completedCount} / ${casesData.length} Cases Reviewed`;
+      document.getElementById('summarySynergy').textContent = `${state.synergyHandPct}% PT Hand & Brain • ${100 - state.synergyHandPct}% Algorithm`;
+      document.getElementById('summaryDebate').textContent = selectedTopic
+        ? `${selectedTopic.title}: ${selectedTopic.question}`
+        : 'No specific debate hook selected';
+      document.getElementById('summaryNote').textContent = state.noteText.trim() || 'No written note added.';
+
+      // Show Thank You screen
+      document.getElementById('thankYouScreen').classList.remove('hidden');
+
+      // Aura sparkling celebration
+      updateAura(
+        'sparkle',
+        'Thank You So Much, <span class="text-teal-600">Prof. Haytham</span>! ✨',
+        'Your complete session is ready! Ehsan truly appreciates your guidance and cannot wait to discuss these points with you in person.'
+      );
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function editSession() {
+      goToStep(4);
+    }
+
+    function copyCompleteSummary() {
+      const text = buildFullSummaryText();
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copySummaryBtn');
+        const orig = btn.textContent;
+        btn.textContent = 'Copied to Clipboard ✓';
+        setTimeout(() => (btn.textContent = orig), 2200);
+      });
+    }
+
+    function downloadTxtReport() {
+      const text = buildFullSummaryText();
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Hand-vs-Algorithm-Prof-Haytham-Session.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // ==========================================
+    // 8. INITIALIZATION
+    // ==========================================
+    document.querySelectorAll('.step-tab').forEach(tab => {
+      tab.addEventListener('click', () => goToStep(Number(tab.dataset.step)));
+    });
+
+    document.getElementById('auraAvatarBtn').addEventListener('click', () => {
+      updateAura(
+        'sparkle',
+        'Aura is ready to assist, <span class="text-teal-600">Prof. Haytham</span>!',
+        'Every great clinical breakthrough happens when smart algorithms support compassionate human hands!'
+      );
+    });
+
+    renderCases();
+    renderDebateOptions();
+    goToStep(1);
+  </script>
+</body>
+</html>
