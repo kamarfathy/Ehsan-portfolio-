@@ -1,594 +1,1133 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المناظرة الصوتية التفاعلية | الذكاء الاصطناعي مقابل العلاج اليدوي</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@500;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <title>The PT's Hand &amp; Brain vs. The Algorithm — Interactive Hub</title>
   <style>
     :root {
-      --bg-grad-1: #eef7f6;
-      --bg-grad-2: #e2eef8;
-      --card-bg: rgba(255, 255, 255, 0.94);
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --accent: #0d9488;
-      --accent-dark: #0f766e;
-      --accent-soft: #ccfbf1;
-      --border: rgba(15, 23, 42, 0.12);
-      --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      --bg: #f3f8f7;
+      --bg-grad: radial-gradient(circle at 12% 10%, #dff2ee 0%, transparent 45%),
+                 radial-gradient(circle at 88% 14%, #e6eefc 0%, transparent 42%),
+                 #f3f8f7;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-alt: #eef6f4;
+      --text: #10242a;
+      --muted: #4e6b73;
+      --border: rgba(16, 36, 42, 0.12);
+      --accent: #0d7c74;
+      --accent-2: #2563eb;
+      --accent-soft: rgba(13, 124, 116, 0.12);
+      --shadow: 0 14px 36px rgba(13, 38, 46, 0.08);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    body.dark-mode {
-      --bg-grad-1: #09131a;
-      --bg-grad-2: #0f202c;
-      --card-bg: rgba(17, 29, 39, 0.92);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
+    body.dark {
+      --bg: #0b1519;
+      --bg-grad: radial-gradient(circle at 15% 10%, rgba(20, 184, 166, 0.16) 0%, transparent 45%),
+                 radial-gradient(circle at 85% 15%, rgba(59, 130, 246, 0.14) 0%, transparent 42%),
+                 #0b1519;
+      --surface: rgba(17, 31, 37, 0.92);
+      --surface-solid: #111f25;
+      --surface-alt: #172a32;
+      --text: #eaf5f4;
+      --muted: #98b5bd;
+      --border: rgba(234, 245, 244, 0.13);
       --accent: #2dd4bf;
-      --accent-dark: #14b8a6;
-      --accent-soft: rgba(45, 212, 191, 0.15);
-      --border: rgba(255, 255, 255, 0.12);
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --accent-2: #60a5fa;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: 'Cairo', 'Inter', sans-serif;
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-grad);
+      color: var(--text);
+      line-height: 1.6;
       min-height: 100vh;
-      background: radial-gradient(circle at top right, var(--bg-grad-2), transparent 55%),
-                  radial-gradient(circle at bottom left, var(--bg-grad-1), var(--bg-grad-1));
-      color: var(--text-main);
-      padding: 24px 16px 48px;
-      transition: background 0.3s ease, color 0.3s ease;
+      padding-bottom: 120px;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
+      padding: 20px 16px 40px;
     }
 
-    .top-bar {
+    .topbar {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    .badge {
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      border: 1px solid var(--border);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .btn-ghost {
-      background: var(--card-bg);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
-      text-decoration: none;
+    .brand-tag {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
     }
 
-    .btn-ghost:hover {
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn:hover {
       transform: translateY(-1px);
       border-color: var(--accent);
     }
 
-    .hero-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(14px);
+    .btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    body.dark .btn.primary {
+      color: #06201d;
+    }
+
+    .btn.ghost {
+      background: var(--surface-alt);
+    }
+
+    .btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    body.dark .btn.active {
+      color: #06201d;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 28px;
+      border-radius: var(--radius-lg);
+      padding: 22px;
       box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hero {
       text-align: center;
-      margin-bottom: 24px;
+      padding: 28px 22px;
     }
 
-    .hero-card h1 {
-      font-size: clamp(1.45rem, 3vw, 2.1rem);
-      font-weight: 800;
-      margin-bottom: 8px;
+    .hero h1 {
+      margin: 8px 0 10px;
+      font-size: clamp(1.5rem, 3.6vw, 2.25rem);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
     }
 
-    .hero-card p.subtitle {
-      font-size: 1.05rem;
-      color: var(--text-muted);
+    .hero p {
+      margin: 0 auto;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .quick-nav a {
+      text-decoration: none;
+      font-size: 0.84rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
       font-weight: 600;
     }
 
-    .grid-main {
-      display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 24px;
-      align-items: start;
+    .quick-nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
-    @media (max-width: 820px) {
-      .grid-main {
-        grid-template-columns: 1fr;
-      }
+    h2.section-title {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
     }
 
-    /* Chibi Companion */
-    .chibi-box {
-      background: var(--card-bg);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-      text-align: center;
+    p.section-sub {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.94rem;
     }
 
-    .speech-bubble {
-      background: var(--accent);
-      color: #ffffff;
-      padding: 12px 16px;
-      border-radius: 18px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      line-height: 1.55;
-      margin-bottom: 14px;
-      position: relative;
-      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
-    }
-
-    .speech-bubble::after {
-      content: "";
-      position: absolute;
-      bottom: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      border-width: 8px 8px 0;
-      border-style: solid;
-      border-color: var(--accent) transparent transparent;
-    }
-
-    .chibi-svg {
-      width: 215px;
-      height: 225px;
-      cursor: pointer;
-      animation: floatChibi 3.2s ease-in-out infinite;
-      transition: transform 0.2s ease;
-    }
-
-    .chibi-svg:hover {
-      transform: scale(1.04);
-    }
-
-    @keyframes floatChibi {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
-    }
-
-    .chibi-hint {
-      margin-top: 8px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* Player & Interactive Panel */
-    .panel {
-      background: var(--card-bg);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .visualizer {
+    .audio-box {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      height: 54px;
-      background: var(--accent-soft);
-      border-radius: 16px;
-      padding: 0 16px;
-      margin-bottom: 16px;
-    }
-
-    .bar {
-      width: 5px;
-      height: 14px;
-      border-radius: 99px;
-      background: var(--accent);
-      transition: height 0.2s ease;
-    }
-
-    .visualizer.playing .bar {
-      animation: wave 0.9s ease-in-out infinite;
-    }
-
-    .visualizer.playing .bar:nth-child(2n) { animation-delay: 0.15s; }
-    .visualizer.playing .bar:nth-child(3n) { animation-delay: 0.3s; }
-    .visualizer.playing .bar:nth-child(4n) { animation-delay: 0.45s; }
-
-    @keyframes wave {
-      0%, 100% { height: 12px; }
-      50% { height: 42px; }
+      flex-direction: column;
+      gap: 14px;
     }
 
     audio {
       width: 100%;
-      margin-bottom: 14px;
-      border-radius: 12px;
+      border-radius: var(--radius-sm);
     }
 
-    .controls-row {
+    .audio-controls-row {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .speed-group {
-      display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .speed-btn {
-      padding: 5px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-main);
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
+    .speed-group,
+    .chapters-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .speed-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .section-title {
-      font-size: 1rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-      color: var(--accent-dark);
-    }
-
-    .chapters {
+    .chapters-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 10px;
-      margin-bottom: 22px;
     }
 
     .chapter-btn {
-      text-align: right;
-      padding: 10px 12px;
-      border-radius: 14px;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--text);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
     .chapter-btn:hover {
       border-color: var(--accent);
-      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .chapter-btn strong {
+      display: block;
+      font-size: 0.9rem;
     }
 
     .chapter-btn span {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-top: 2px;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
-    .qr-box {
-      margin-top: 20px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
+    .local-audio-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
       flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
     }
 
-    #qrcode {
-      background: #ffffff;
-      padding: 10px;
-      border-radius: 14px;
-      display: inline-block;
+    .note-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 16px;
     }
 
-    .footer-meta {
-      margin-top: 24px;
-      text-align: center;
+    .note-box.personal {
+      border-left-color: var(--accent-2);
+    }
+
+    .note-author {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .note-box.personal .note-author {
+      color: var(--accent-2);
+    }
+
+    .note-quote {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .turing-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .turing-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .turing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .turing-feedback {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
       font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.8;
+      display: none;
+    }
+
+    .turing-feedback.show {
+      display: block;
+    }
+
+    .poll-options {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .poll-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .poll-option.voted {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .note-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 82px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      resize: vertical;
+    }
+
+    .wall-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .wall-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .submit-zone {
+      text-align: center;
+      padding: 24px 20px;
+    }
+
+    .thank-you-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid var(--accent);
+      text-align: left;
+    }
+
+    .thank-you-panel.show {
+      display: block;
+    }
+
+    .thank-you-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 620px) {
+      .thank-you-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+    }
+
+    /* Aura Floating Companion — Strict 1 / 1.08 Aspect Ratio */
+    .aura-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+    }
+
+    .aura-stage {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 112px;
+      aspect-ratio: 1 / 1.08;
+      pointer-events: auto;
+      z-index: 920;
+      transition: transform 0.28s ease, opacity 0.2s ease;
+    }
+
+    .aura-stage.hidden-mode {
+      display: none;
+    }
+
+    .aura-stage.parked {
+      width: 78px;
+      right: 10px;
+      bottom: 14px;
+      opacity: 0.88;
+    }
+
+    .aura-card {
+      width: 100%;
+      height: 100%;
+      background: var(--surface-solid);
+      border: 1.5px solid var(--accent);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .aura-svg {
+      width: 100%;
+      height: auto;
+      max-height: 82%;
+      display: block;
+    }
+
+    .aura-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+
+    .aura-reopen-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 930;
+      display: none;
+      pointer-events: auto;
+    }
+
+    .aura-reopen-btn.show {
+      display: inline-flex;
+    }
+
+    .aura-drawer {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      width: min(320px, calc(100vw - 32px));
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      z-index: 940;
+      pointer-events: auto;
+      display: none;
+    }
+
+    .aura-drawer.open {
+      display: block;
+    }
+
+    .aura-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .aura-drawer-header strong {
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+
+    .aura-bubble {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+    }
+
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .dpad .spacer {
+      visibility: hidden;
+    }
+
+    .nav-targets,
+    .aura-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .mini-btn {
+      font-size: 0.76rem;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--accent);
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="top-bar">
-      <span class="badge">كلية العلاج الطبيعي • اليوم العلمي 2026</span>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <a
-          class="btn-ghost"
-          href="https://drive.google.com/file/d/1l66HVErEbj5GE8UKeC3nQVpvpr37D2Su/view?usp=drivesdk"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          🎧 فتح الصوت في Drive
-        </a>
-        <button class="btn-ghost" id="themeToggle" type="button">🌙 الوضع الليلي</button>
+    <header class="topbar">
+      <span class="brand-tag">Physical Therapy Interactive Hub</span>
+      <button type="button" class="btn" id="themeToggle">Dark Mode</button>
+    </header>
+
+    <section class="card hero" id="top">
+      <span class="pill">Clinical Debate &amp; Interactive Lab</span>
+      <h1>The PT's Hand &amp; Brain vs. The Algorithm</h1>
+      <p>
+        Explore the audio debate on whether super-intelligence can replace manual physical therapy,
+        read clinical reflections, test your judgment on practical Turing scenarios, and leave a note.
+      </p>
+      <nav class="quick-nav" aria-label="Section navigation">
+        <a href="#audio-section">Audio Debate</a>
+        <a href="#notes-section">Clinical &amp; Personal Notes</a>
+        <a href="#turing-section">Practical Turing Scenarios</a>
+        <a href="#poll-section">Poll &amp; Notes Wall</a>
+        <a href="#submit-section">Submit</a>
+      </nav>
+    </section>
+
+    <section class="card" id="audio-section">
+      <h2 class="section-title">Audio Debate Player</h2>
+      <p class="section-sub">
+        Listen directly inside the page using the embedded player (<code>Will_Super_Intelligence_Replace_Physical_Therapists.m4a</code>).
+      </p>
+      <div class="audio-box">
+        <audio id="debateAudio" controls preload="metadata">
+          <source src="Will_Super_Intelligence_Replace_Physical_Therapists.m4a" type="audio/mp4" />
+          <source src="Will_Super_Intelligence_Replace_Physical_Therapists.m4a" type="audio/mpeg" />
+          Your browser does not support the embedded audio element.
+        </audio>
+
+        <div class="audio-controls-row">
+          <div>
+            <strong id="audioStatus">Ready — Embedded Audio Player</strong>
+          </div>
+          <div class="speed-group" role="group" aria-label="Playback speed">
+            <button type="button" class="btn speed-btn active" data-rate="1">1x</button>
+            <button type="button" class="btn speed-btn" data-rate="1.25">1.25x</button>
+            <button type="button" class="btn speed-btn" data-rate="1.5">1.5x</button>
+          </div>
+        </div>
+
+        <div class="chapters-grid">
+          <button type="button" class="chapter-btn" data-time="0">
+            <strong>01. Framing the Debate</strong>
+            <span>Start • 00:00</span>
+          </button>
+          <button type="button" class="chapter-btn" data-time="180">
+            <strong>02. AI Diagnostics &amp; Data</strong>
+            <span>Jump to • 03:00</span>
+          </button>
+          <button type="button" class="chapter-btn" data-time="540">
+            <strong>03. Manual Touch &amp; Tissue</strong>
+            <span>Jump to • 09:00</span>
+          </button>
+          <button type="button" class="chapter-btn" data-time="900">
+            <strong>04. Clinical Synthesis</strong>
+            <span>Jump to • 15:00</span>
+          </button>
+        </div>
+
+        <div class="local-audio-row">
+          <label for="localAudioFile"><strong>Local / Device Audio Override:</strong></label>
+          <input type="file" id="localAudioFile" accept="audio/*" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="notes-section">
+      <h2 class="section-title">Clinical Perspective &amp; Message to Aura</h2>
+      <p class="section-sub">
+        Academic perspective from Prof. Dr. Haitham Al-Hafez followed by Ehsan Fathy Mohamed's note to Aura.
+      </p>
+      <div class="notes-grid">
+        <article class="note-box">
+          <div class="note-author">Prof. Dr. Haitham Al-Hafez — Clinical Perspective</div>
+          <p class="note-quote">
+            "Algorithms can process large datasets and pattern signals rapidly, yet physical therapy
+            relies on skilled palpation, real-time tissue feedback, safety screening, and human
+            therapeutic alliance that cannot be reduced to code alone."
+          </p>
+        </article>
+
+        <article class="note-box personal">
+          <div class="note-author">Ehsan Fathy Mohamed — Note to Aura</div>
+          <p class="note-quote">
+            "Aura, thank you for guiding visitors smoothly through this debate and keeping every
+            clinical reflection clear and engaging. When technology supports thoughtful physical
+            therapy rather than replacing human care, real healing stays at the center."
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" id="turing-section">
+      <h2 class="section-title">Practical Scenarios: AI vs. Physical Therapist</h2>
+      <p class="section-sub">
+        Choose how the decision should be handled in each clinical scenario and check the rationale.
+      </p>
+
+      <div class="turing-card">
+        <div class="turing-head">
+          <strong>Scenario 1: Subtle End-Feel &amp; Guarding During Joint Mobilization</strong>
+          <span class="pill">Hands-On Judgment</span>
+        </div>
+        <p style="margin:0;">
+          A post-operative shoulder patient shows protective muscle guarding just before end-range.
+          Who should judge joint glide and tissue resistance in real time?
+        </p>
+        <div class="turing-actions">
+          <button type="button" class="btn" onclick="checkScenario('s1', 'pt')">Physical Therapist</button>
+          <button type="button" class="btn" onclick="checkScenario('s1', 'ai')">Algorithm Alone</button>
+          <button type="button" class="btn" onclick="checkScenario('s1', 'hybrid')">PT + AI Sensor Data</button>
+        </div>
+        <div class="turing-feedback" id="fb-s1"></div>
+      </div>
+
+      <div class="turing-card">
+        <div class="turing-head">
+          <strong>Scenario 2: Home Exercise Adherence &amp; Movement Tracking</strong>
+          <span class="pill">Digital Support</span>
+        </div>
+        <p style="margin:0;">
+          Between clinic visits, a patient needs daily reminders and basic range-of-motion tracking
+          over six weeks. Which approach fits best?
+        </p>
+        <div class="turing-actions">
+          <button type="button" class="btn" onclick="checkScenario('s2', 'pt')">Manual Check-Ins Only</button>
+          <button type="button" class="btn" onclick="checkScenario('s2', 'ai')">AI App Alone</button>
+          <button type="button" class="btn" onclick="checkScenario('s2', 'hybrid')">AI Companion Guided by PT</button>
+        </div>
+        <div class="turing-feedback" id="fb-s2"></div>
+      </div>
+
+      <div class="turing-card">
+        <div class="turing-head">
+          <strong>Scenario 3: Sudden Red-Flag Symptoms &amp; Pain Escalation</strong>
+          <span class="pill">Clinical Safety</span>
+        </div>
+        <p style="margin:0;">
+          A patient reports unexplained night pain, numbness, and sudden symptom shifts during rehab.
+          What is the right clinical response?
+        </p>
+        <div class="turing-actions">
+          <button type="button" class="btn" onclick="checkScenario('s3', 'pt')">Immediate PT Clinical Re-Evaluation</button>
+          <button type="button" class="btn" onclick="checkScenario('s3', 'ai')">Automated Chatbot Triage Only</button>
+          <button type="button" class="btn" onclick="checkScenario('s3', 'hybrid')">PT Assessment Informed by Trends</button>
+        </div>
+        <div class="turing-feedback" id="fb-s3"></div>
+      </div>
+    </section>
+
+    <section class="card" id="poll-section">
+      <h2 class="section-title">Quick Poll &amp; Reflections Wall</h2>
+      <p class="section-sub">Cast your vote and add a reflection note directly to the wall.</p>
+
+      <div class="poll-options" id="pollOptions">
+        <button type="button" class="poll-option" data-choice="augment">
+          <span>AI augments physical therapists; clinicians lead care.</span>
+          <strong id="count-augment">0</strong>
+        </button>
+        <button type="button" class="poll-option" data-choice="replace">
+          <span>Super-intelligence will eventually replace most PT roles.</span>
+          <strong id="count-replace">0</strong>
+        </button>
+        <button type="button" class="poll-option" data-choice="manual">
+          <span>Manual therapy &amp; human touch remain irreplaceable.</span>
+          <strong id="count-manual">0</strong>
+        </button>
+      </div>
+
+      <form class="note-form" id="reflectionForm">
+        <label for="reflectionInput"><strong>Add a reflection note:</strong></label>
+        <textarea id="reflectionInput" placeholder="Write your takeaway or clinical question..."></textarea>
+        <div>
+          <button type="submit" class="btn primary">Post Note</button>
+        </div>
+      </form>
+
+      <div class="wall-list" id="wallList">
+        <div class="wall-item">
+          <strong>Reflection:</strong> Objective motion data helps track progress, while clinical reasoning shapes safe progression.
+        </div>
+      </div>
+    </section>
+
+    <section class="card submit-zone" id="submit-section">
+      <h2 class="section-title">Complete &amp; Submit Review</h2>
+      <p class="section-sub">
+        Click Submit once you finish exploring the audio debate, notes, scenarios, and poll.
+      </p>
+      <button type="button" class="btn primary" id="submitHubBtn">Submit</button>
+
+      <div class="thank-you-panel" id="thankYouPanel">
+        <div class="thank-you-grid">
+          <svg width="96" height="104" viewBox="0 0 100 108" xmlns="http://www.w3.org/2000/svg" aria-label="Aura anime chibi">
+            <rect x="4" y="4" width="92" height="100" rx="22" fill="#e6f7f5" stroke="#0d7c74" stroke-width="2" />
+            <path d="M24 38 C20 62, 22 82, 28 92 L72 92 C78 82, 80 62, 76 38 Z" fill="#14181f" />
+            <path d="M27 72 L73 72 L78 98 L22 98 Z" fill="#ffffff" stroke="#10242a" stroke-width="2" />
+            <path d="M42 72 L50 88 L58 72" fill="#0d7c74" />
+            <circle cx="50" cy="44" r="22" fill="#fde2d2" stroke="#10242a" stroke-width="2" />
+            <ellipse cx="41" cy="45" rx="4.2" ry="5.5" fill="#14181f" />
+            <circle cx="42.5" cy="43" r="1.6" fill="#ffffff" />
+            <ellipse cx="59" cy="45" rx="4.2" ry="5.5" fill="#14181f" />
+            <circle cx="60.5" cy="43" r="1.6" fill="#ffffff" />
+            <ellipse cx="35" cy="51" rx="3.5" ry="1.8" fill="#f59e9e" opacity="0.7" />
+            <ellipse cx="65" cy="51" rx="3.5" ry="1.8" fill="#f59e9e" opacity="0.7" />
+            <path d="M45 53 Q50 58 55 53" fill="none" stroke="#10242a" stroke-width="2" stroke-linecap="round" />
+            <path d="M28 38 C32 22, 68 22, 72 38 L66 35 L60 40 L54 34 L48 40 L40 34 L34 39 Z" fill="#14181f" />
+            <polygon points="65,24 74,19 73,28" fill="#0d7c74" />
+            <polygon points="65,24 58,20 59,28" fill="#0d7c74" />
+            <circle cx="65" cy="24" r="2.5" fill="#2dd4bf" />
+          </svg>
+
+          <div>
+            <h3 style="margin:0 0 6px; color:var(--accent);">Thank You from Aura &amp; Ehsan Fathy Mohamed!</h3>
+            <p style="margin:0 0 8px;">
+              <strong>Aura:</strong> "Thank you so much for exploring the debate, testing the clinical
+              scenarios, and sharing your thoughts!"
+            </p>
+            <p style="margin:0 0 12px;">
+              <strong>Ehsan Fathy Mohamed:</strong> "I sincerely appreciate your time and feedback on
+              this physical therapy and AI debate hub—your perspective makes this work much richer."
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn ghost" id="reopenBtn">Reopen &amp; Edit</button>
+              <button type="button" class="btn" id="resetHubBtn">Reset Hub</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Floating Aura Anime Chibi Companion (Strict 1 / 1.08 Aspect Ratio) -->
+  <div class="aura-layer" aria-hidden="false">
+    <div class="aura-stage" id="auraStage" title="Click Aura to open controls">
+      <div class="aura-card" id="auraCard">
+        <svg class="aura-svg" viewBox="0 0 100 108" xmlns="http://www.w3.org/2000/svg" aria-label="Aura">
+          <path d="M23 36 C19 62, 21 84, 27 95 L73 95 C79 84, 81 62, 77 36 Z" fill="#14181f" />
+          <path d="M26 73 L74 73 L79 100 L21 100 Z" fill="#ffffff" stroke="#10242a" stroke-width="2" />
+          <path d="M41 73 L50 90 L59 73" fill="#0d7c74" />
+          <circle cx="50" cy="43" r="22" fill="#fde2d2" stroke="#10242a" stroke-width="2" />
+          <ellipse cx="41" cy="44" rx="4.2" ry="5.5" fill="#14181f" />
+          <circle cx="42.5" cy="42" r="1.6" fill="#ffffff" />
+          <ellipse cx="59" cy="44" rx="4.2" ry="5.5" fill="#14181f" />
+          <circle cx="60.5" cy="42" r="1.6" fill="#ffffff" />
+          <path d="M45 52 Q50 57 55 52" fill="none" stroke="#10242a" stroke-width="2" stroke-linecap="round" />
+          <path d="M28 37 C32 21, 68 21, 72 37 L66 34 L60 39 L54 33 L48 39 L40 33 L34 38 Z" fill="#14181f" />
+          <polygon points="65,23 74,18 73,27" fill="#0d7c74" />
+          <polygon points="65,23 58,19 59,27" fill="#0d7c74" />
+          <circle cx="65" cy="23" r="2.5" fill="#2dd4bf" />
+        </svg>
+        <span class="aura-label">Aura</span>
       </div>
     </div>
 
-    <header class="hero-card">
-      <h1>المناظرة الصوتية التفاعلية • Interactive Audio Overview</h1>
-      <p class="subtitle">الذكاء الاصطناعي مقابل العلاج اليدوي في العلاج الطبيعي (AI vs. Manual Therapy in Physical Therapy)</p>
-    </header>
+    <button type="button" class="btn primary aura-reopen-btn" id="auraReopenBtn">Show Aura</button>
 
-    <div class="grid-main">
-      <!-- شخصية الـ Chibi المدمجة بالـ SVG -->
-      <aside class="chibi-box">
-        <div class="speech-bubble" id="chibiBubble">
-          أهلاً بك يا دكتور هيثم! اضغط على زر التشغيل للاستماع للمناظرة الصوتية.
-        </div>
+    <aside class="aura-drawer" id="auraDrawer" aria-label="Aura navigation and controls">
+      <div class="aura-drawer-header">
+        <strong>Aura Controls</strong>
+        <button type="button" class="mini-btn" id="closeDrawerBtn">Close</button>
+      </div>
+      <div class="aura-bubble" id="auraBubble">
+        Hi! I am Aura. Use the arrows to move me, jump to any section, or park/hide me while reading.
+      </div>
 
-        <svg
-          id="chibiCharacter"
-          class="chibi-svg"
-          viewBox="0 0 220 230"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="شخصية تشيبي بشعر أسود طويل وعيون سوداء وإكسسوار"
-        >
-          <!-- شعر خلفي طويل أسود -->
-          <path
-            d="M46 72 C32 115, 36 168, 52 198 C64 192, 68 175, 70 158 L150 158 C152 175, 156 192, 168 198 C184 168, 188 115, 174 72 Z"
-            fill="#141820"
-          />
+      <div class="dpad" aria-label="Directional movement">
+        <span class="spacer"></span>
+        <button type="button" class="mini-btn" onclick="nudgeAura(0, -45)">Up</button>
+        <span class="spacer"></span>
+        <button type="button" class="mini-btn" onclick="nudgeAura(-45, 0)">Left</button>
+        <button type="button" class="mini-btn" onclick="centerAura()">Center</button>
+        <button type="button" class="mini-btn" onclick="nudgeAura(45, 0)">Right</button>
+        <span class="spacer"></span>
+        <button type="button" class="mini-btn" onclick="nudgeAura(0, 45)">Down</button>
+        <span class="spacer"></span>
+      </div>
 
-          <!-- الذراع اليسرى تلوّح -->
-          <path d="M58 142 C36 132, 26 112, 34 98 C39 91, 47 95, 44 104 C42 112, 48 122, 64 130 Z" fill="#ffd9c4" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round" />
+      <div class="nav-targets">
+        <button type="button" class="mini-btn" onclick="goToSection('audio-section', 'Audio Debate')">Audio</button>
+        <button type="button" class="mini-btn" onclick="goToSection('notes-section', 'Clinical Notes')">Notes</button>
+        <button type="button" class="mini-btn" onclick="goToSection('turing-section', 'Turing Scenarios')">Scenarios</button>
+        <button type="button" class="mini-btn" onclick="goToSection('poll-section', 'Poll & Wall')">Poll</button>
+        <button type="button" class="mini-btn" onclick="goToSection('submit-section', 'Submit')">Submit</button>
+      </div>
 
-          <!-- الجسد والسكراب الفيروزي -->
-          <rect x="74" y="132" width="72" height="58" rx="18" fill="#0d9488" stroke="#1e293b" stroke-width="2.2" />
-          <polygon points="98,132 122,132 110,154" fill="#115e59" />
-
-          <!-- البالطو الأبيض -->
-          <path d="M72 132 L94 136 L90 190 L66 190 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round" />
-          <path d="M148 132 L126 136 L130 190 L154 190 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round" />
-
-          <!-- الذراع اليمنى بملف/تابلت -->
-          <path d="M156 138 C170 144, 174 158, 162 166 L146 160 Z" fill="#ffd9c4" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round" />
-          <rect x="148" y="144" width="24" height="32" rx="4" fill="#334155" stroke="#0f172a" stroke-width="2" />
-          <line x1="153" y1="152" x2="167" y2="152" stroke="#5eead4" stroke-width="2" stroke-linecap="round" />
-          <line x1="153" y1="158" x2="165" y2="158" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" />
-
-          <!-- السماعة الطبية -->
-          <path d="M88 134 C88 152, 132 152, 132 134" fill="none" stroke="#334155" stroke-width="3.2" stroke-linecap="round" />
-          <circle cx="110" cy="154" r="5.5" fill="#cbd5e1" stroke="#1e293b" stroke-width="2" />
-
-          <!-- الرقبة والرأس -->
-          <rect x="98" y="116" width="24" height="20" rx="8" fill="#ffd9c4" stroke="#1e293b" stroke-width="2" />
-          <ellipse cx="110" cy="82" rx="54" ry="48" fill="#ffd9c4" stroke="#1e293b" stroke-width="2.4" />
-
-          <!-- خدود لطيفة -->
-          <ellipse cx="74" cy="94" rx="8" ry="4.5" fill="#fda4af" opacity="0.55" />
-          <ellipse cx="146" cy="94" rx="8" ry="4.5" fill="#fda4af" opacity="0.55" />
-
-          <!-- عيون سوداء لطيفة بكاريزما وهدوء -->
-          <ellipse cx="87" cy="83" rx="11" ry="12.5" fill="#0f172a" />
-          <ellipse cx="133" cy="83" rx="11" ry="12.5" fill="#0f172a" />
-          <!-- لمعة ناعمة في العيون -->
-          <circle cx="83" cy="78" r="3.8" fill="#ffffff" />
-          <circle cx="129" cy="78" r="3.8" fill="#ffffff" />
-          <circle cx="91" cy="87" r="1.8" fill="#e2e8f0" />
-          <circle cx="137" cy="87" r="1.8" fill="#e2e8f0" />
-          <!-- خط رمش أنيق يعطي كاريزما -->
-          <path d="M75 75 Q87 68 99 75" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" />
-          <path d="M121 75 Q133 68 145 75" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" />
-
-          <!-- حواجب وابتسامة واثقة -->
-          <path d="M77 65 Q87 61 96 65" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" />
-          <path d="M124 65 Q133 61 143 65" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" />
-          <path d="M101 101 Q110 108 119 101" fill="none" stroke="#9f1239" stroke-width="2.4" stroke-linecap="round" />
-
-          <!-- غرة الشعر الأمامية السوداء -->
-          <path
-            d="M56 76 C58 34, 162 34, 164 76 C152 58, 134 54, 118 68 C110 56, 94 56, 84 70 C74 58, 62 62, 56 76 Z"
-            fill="#141820"
-            stroke="#0f172a"
-            stroke-width="2"
-            stroke-linejoin="round"
-          />
-
-          <!-- إكسسوار في الشعر على الجانب -->
-          <g transform="translate(146, 52) rotate(16)">
-            <rect x="-12" y="-3" width="24" height="6" rx="3" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.6" />
-            <circle cx="4" cy="0" r="6" fill="#14b8a6" stroke="#1e293b" stroke-width="1.6" />
-          </g>
-        </svg>
-
-        <p class="chibi-hint">اضغطي على الشخصية لتغيير الرسالة التفاعلية</p>
-      </aside>
-
-      <!-- المشغل الصوتي والفصول والـ QR Code -->
-      <section class="panel">
-        <div class="visualizer" id="visualizer">
-          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
-          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
-          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
-          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
-          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
-        </div>
-
-        <audio id="audioPlayer" controls preload="metadata">
-          <source src="https://drive.google.com/uc?export=download&id=1l66HVErEbj5GE8UKeC3nQVpvpr37D2Su" type="audio/mpeg" />
-          <source src="https://drive.google.com/uc?export=download&id=1l66HVErEbj5GE8UKeC3nQVpvpr37D2Su" type="audio/wav" />
-          متصفحك لا يدعم تشغيل الملفات الصوتية.
-        </audio>
-
-        <div class="controls-row">
-          <span id="statusText" style="font-size: 0.88rem; font-weight: 700; color: var(--text-muted);">
-            جاهز للتشغيل
-          </span>
-          <div class="speed-group">
-            <span style="font-size: 0.82rem; color: var(--text-muted);">السرعة:</span>
-            <button class="speed-btn active" data-speed="1" type="button">1x</button>
-            <button class="speed-btn" data-speed="1.25" type="button">1.25x</button>
-            <button class="speed-btn" data-speed="1.5" type="button">1.5x</button>
-          </div>
-        </div>
-
-        <h2 class="section-title">فصول سريعة للمناظرة</h2>
-        <div class="chapters">
-          <button class="chapter-btn" data-time="0" type="button">
-            ١. المقدمة والمحاور
-            <span>البداية • 00:00</span>
-          </button>
-          <button class="chapter-btn" data-time="180" type="button">
-            ٢. الذكاء الاصطناعي والتقييم
-            <span>الانتقال إلى 03:00</span>
-          </button>
-          <button class="chapter-btn" data-time="540" type="button">
-            ٣. العلاج اليدوي واللمسة السريرية
-            <span>الانتقال إلى 09:00</span>
-          </button>
-          <button class="chapter-btn" data-time="900" type="button">
-            ٤. التكامل والقرار الإكلينيكي
-            <span>الانتقال إلى 15:00</span>
-          </button>
-        </div>
-
-        <div class="qr-box">
-          <div>
-            <h2 class="section-title" style="margin-bottom: 6px;">امسح الرمز لفتح الصفحة على الموبايل</h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted); max-width: 360px;">
-              يولّد رمز QR تلقائياً لرابط الصفحة الحالي بمجرد رفعها على GitHub Pages.
-            </p>
-          </div>
-          <div id="qrcode"></div>
-        </div>
-      </section>
-    </div>
-
-    <footer class="footer-meta">
-      <div><strong>إشراف:</strong> أ.د. هيثم الحافظ &nbsp;|&nbsp; <strong>تقديم:</strong> إحسان محمد فتحي</div>
-      <div>Interactive Hub • NotebookLM Audio Debate</div>
-    </footer>
+      <div class="aura-tools">
+        <button type="button" class="mini-btn" id="parkAuraBtn">Park</button>
+        <button type="button" class="mini-btn" id="roamAuraBtn">Roam</button>
+        <button type="button" class="mini-btn" id="sendAuraNoteBtn">Send Note to Wall</button>
+        <button type="button" class="mini-btn" id="hideAuraBtn">Hide</button>
+      </div>
+    </aside>
   </div>
 
   <script>
-    const audio = document.getElementById('audioPlayer');
-    const visualizer = document.getElementById('visualizer');
-    const statusText = document.getElementById('statusText');
-    const chibiBubble = document.getElementById('chibiBubble');
-    const chibiCharacter = document.getElementById('chibiCharacter');
-    const themeToggle = document.getElementById('themeToggle');
-
-    const messages = [
-      'أهلاً بك يا دكتور هيثم! اضغط على زر التشغيل للاستماع للمناظرة الصوتية.',
-      'الذكاء الاصطناعي أداة قوية للتحليل، لكن الحكم السريري يظل أساس العلاج الطبيعي.',
-      'تقدري تتحكمي في سرعة الاستماع أو تنتقلي لأي فصل من الفصول بضغطة واحدة.'
-    ];
-    let msgIndex = 0;
-
-    chibiCharacter.addEventListener('click', () => {
-      msgIndex = (msgIndex + 1) % messages.length;
-      chibiBubble.textContent = messages[msgIndex];
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeToggle.textContent = document.body.classList.contains("dark") ? "Light Mode" : "Dark Mode";
     });
 
-    audio.addEventListener('play', () => {
-      visualizer.classList.add('playing');
-      statusText.textContent = 'جاري تشغيل المناظرة الصوتية...';
-      chibiBubble.textContent = 'المناظرة شغالة الآن! استمع للنقاط المقارنة بين AI والعلاج اليدوي.';
-    });
+    const debateAudio = document.getElementById("debateAudio");
+    const audioStatus = document.getElementById("audioStatus");
+    const localAudioFile = document.getElementById("localAudioFile");
 
-    audio.addEventListener('pause', () => {
-      visualizer.classList.remove('playing');
-      statusText.textContent = 'تم إيقاف التشغيل مؤقتاً';
-    });
-
-    audio.addEventListener('ended', () => {
-      visualizer.classList.remove('playing');
-      statusText.textContent = 'انتهت المناظرة الصوتية';
-      chibiBubble.textContent = 'انتهت المناظرة! تقدري تعيدي تشغيلها أو تمسحي رمز الـ QR من موبايل تاني.';
-    });
-
-    document.querySelectorAll('.speed-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.speed-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        audio.playbackRate = parseFloat(btn.dataset.speed);
+    document.querySelectorAll(".speed-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const rate = parseFloat(btn.dataset.rate);
+        debateAudio.playbackRate = rate;
+        document.querySelectorAll(".speed-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        audioStatus.textContent = "Playing at " + rate + "x speed";
       });
     });
 
-    document.querySelectorAll('.chapter-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetTime = parseFloat(btn.dataset.time) || 0;
-        if (!isNaN(audio.duration) && targetTime > audio.duration) {
-          audio.currentTime = Math.max(0, audio.duration - 5);
-        } else {
-          audio.currentTime = targetTime;
-        }
-        audio.play().catch(() => {});
+    document.querySelectorAll(".chapter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sec = parseFloat(btn.dataset.time) || 0;
+        debateAudio.currentTime = sec;
+        debateAudio.play().catch(() => {});
+        audioStatus.textContent = "Jumped to " + btn.querySelector("strong").textContent;
       });
     });
 
-    themeToggle.addEventListener('click', () => {
-      document.body.classList.toggle('dark-mode');
-      const isDark = document.body.classList.contains('dark-mode');
-      themeToggle.textContent = isDark ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي';
+    localAudioFile.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      debateAudio.src = url;
+      debateAudio.load();
+      debateAudio.play().catch(() => {});
+      audioStatus.textContent = "Loaded local file: " + file.name;
     });
 
-    // توليد QR Code حقيقي لرابط الصفحة الحالي
-    const targetUrl = window.location.href && window.location.href.startsWith('http')
-      ? window.location.href
-      : 'https://example.github.io/debate-hub/';
+    const scenarioExplanations = {
+      s1: {
+        pt: "Strong choice: End-feel and subtle protective guarding during manual mobilization require direct tactile feedback and immediate clinical adaptation.",
+        ai: "Not enough on its own: Raw data cannot feel subtle tissue resistance or protective guarding inside a joint.",
+        hybrid: "Balanced view: Objective metrics can support documentation, while the physical therapist controls hands-on mobilization."
+      },
+      s2: {
+        pt: "Helpful, though daily reminders between visits can be tedious to manage manually.",
+        ai: "Useful for consistency, but exercise progression still needs clinical oversight.",
+        hybrid: "Strong fit: AI reminders and tracking reinforce adherence while the physical therapist sets and adjusts the plan."
+      },
+      s3: {
+        pt: "Essential safety step: Sudden red-flag symptoms or unexplained symptom shifts require prompt physical therapist re-evaluation.",
+        ai: "Risky alone: Automated screening cannot replace direct clinical examination when red flags appear.",
+        hybrid: "Practical combination: Trend alerts help flag changes early, while the physical therapist leads clinical decisions."
+      }
+    };
 
-    new QRCode(document.getElementById('qrcode'), {
-      text: targetUrl,
-      width: 128,
-      height: 128,
-      colorDark: '#0f172a',
-      colorLight: '#ffffff',
-      correctLevel: QRCode.CorrectLevel.H
+    function checkScenario(id, choice) {
+      const box = document.getElementById("fb-" + id);
+      box.textContent = scenarioExplanations[id][choice];
+      box.classList.add("show");
+    }
+
+    const votes = { augment: 0, replace: 0, manual: 0 };
+    document.querySelectorAll(".poll-option").forEach((opt) => {
+      opt.addEventListener("click", () => {
+        const key = opt.dataset.choice;
+        votes[key] += 1;
+        document.getElementById("count-" + key).textContent = votes[key];
+        document.querySelectorAll(".poll-option").forEach((o) => o.classList.remove("voted"));
+        opt.classList.add("voted");
+      });
+    });
+
+    const reflectionForm = document.getElementById("reflectionForm");
+    const reflectionInput = document.getElementById("reflectionInput");
+    const wallList = document.getElementById("wallList");
+
+    function appendWallNote(title, text) {
+      const item = document.createElement("div");
+      item.className = "wall-item";
+      item.innerHTML = "<strong>" + escapeHtml(title) + ":</strong> " + escapeHtml(text);
+      wallList.prepend(item);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    reflectionForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = reflectionInput.value.trim();
+      if (!val) return;
+      appendWallNote("Reflection", val);
+      reflectionInput.value = "";
+    });
+
+    const submitHubBtn = document.getElementById("submitHubBtn");
+    const thankYouPanel = document.getElementById("thankYouPanel");
+    const reopenBtn = document.getElementById("reopenBtn");
+    const resetHubBtn = document.getElementById("resetHubBtn");
+
+    submitHubBtn.addEventListener("click", () => {
+      thankYouPanel.classList.add("show");
+      thankYouPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    reopenBtn.addEventListener("click", () => {
+      thankYouPanel.classList.remove("show");
+    });
+
+    resetHubBtn.addEventListener("click", () => {
+      thankYouPanel.classList.remove("show");
+      votes.augment = 0;
+      votes.replace = 0;
+      votes.manual = 0;
+      document.getElementById("count-augment").textContent = "0";
+      document.getElementById("count-replace").textContent = "0";
+      document.getElementById("count-manual").textContent = "0";
+      document.querySelectorAll(".poll-option").forEach((o) => o.classList.remove("voted"));
+      document.querySelectorAll(".turing-feedback").forEach((fb) => {
+        fb.classList.remove("show");
+        fb.textContent = "";
+      });
+      centerAura();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    const auraStage = document.getElementById("auraStage");
+    const auraCard = document.getElementById("auraCard");
+    const auraDrawer = document.getElementById("auraDrawer");
+    const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+    const auraBubble = document.getElementById("auraBubble");
+    const parkAuraBtn = document.getElementById("parkAuraBtn");
+    const roamAuraBtn = document.getElementById("roamAuraBtn");
+    const hideAuraBtn = document.getElementById("hideAuraBtn");
+    const auraReopenBtn = document.getElementById("auraReopenBtn");
+    const sendAuraNoteBtn = document.getElementById("sendAuraNoteBtn");
+
+    let offsetX = 0;
+    let offsetY = 0;
+    let roamTimer = null;
+
+    function applyAuraPosition() {
+      auraStage.style.transform = "translate(" + offsetX + "px, " + offsetY + "px)";
+    }
+
+    function nudgeAura(dx, dy) {
+      stopRoam();
+      const maxX = Math.max(120, window.innerWidth - 150);
+      const maxY = Math.max(140, window.innerHeight - 170);
+      offsetX = Math.max(-maxX, Math.min(80, offsetX + dx));
+      offsetY = Math.max(-maxY, Math.min(40, offsetY + dy));
+      applyAuraPosition();
+      auraBubble.textContent = "Aura moved to a new spot.";
+    }
+
+    function centerAura() {
+      stopRoam();
+      offsetX = -Math.round(window.innerWidth * 0.35);
+      offsetY = -Math.round(window.innerHeight * 0.28);
+      applyAuraPosition();
+      auraBubble.textContent = "Aura moved toward the center of the view.";
+    }
+
+    function goToSection(id, label) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+        auraBubble.textContent = "Taking you to " + label + ".";
+      }
+    }
+
+    function stopRoam() {
+      if (roamTimer) {
+        clearInterval(roamTimer);
+        roamTimer = null;
+        roamAuraBtn.textContent = "Roam";
+      }
+    }
+
+    parkAuraBtn.addEventListener("click", () => {
+      stopRoam();
+      offsetX = 0;
+      offsetY = 0;
+      applyAuraPosition();
+      auraStage.classList.toggle("parked");
+      auraBubble.textContent = auraStage.classList.contains("parked")
+        ? "Aura parked neatly in the corner."
+        : "Aura is back at standard size.";
+    });
+
+    roamAuraBtn.addEventListener("click", () => {
+      if (roamTimer) {
+        stopRoam();
+        auraBubble.textContent = "Roaming paused.";
+        return;
+      }
+      roamAuraBtn.textContent = "Stop Roam";
+      auraBubble.textContent = "Aura is gently roaming.";
+      roamTimer = setInterval(() => {
+        const rx = -Math.floor(Math.random() * Math.max(120, window.innerWidth - 180));
+        const ry = -Math.floor(Math.random() * Math.max(120, window.innerHeight - 200));
+        offsetX = rx;
+        offsetY = ry;
+        applyAuraPosition();
+      }, 1800);
+    });
+
+    hideAuraBtn.addEventListener("click", () => {
+      stopRoam();
+      auraDrawer.classList.remove("open");
+      auraStage.classList.add("hidden-mode");
+      auraReopenBtn.classList.add("show");
+    });
+
+    auraReopenBtn.addEventListener("click", () => {
+      auraStage.classList.remove("hidden-mode");
+      auraReopenBtn.classList.remove("show");
+      auraBubble.textContent = "Aura is back and ready to help.";
+    });
+
+    auraCard.addEventListener("click", () => {
+      auraDrawer.classList.toggle("open");
+    });
+
+    closeDrawerBtn.addEventListener("click", () => {
+      auraDrawer.classList.remove("open");
+    });
+
+    sendAuraNoteBtn.addEventListener("click", () => {
+      appendWallNote("Aura Note", "Clinical precision paired with human empathy keeps physical therapy meaningful.");
+      auraBubble.textContent = "Sent a note from Aura to the Reflections Wall.";
     });
   </script>
 </body>
